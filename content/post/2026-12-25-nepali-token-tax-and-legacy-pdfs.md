@@ -102,7 +102,7 @@ Chart 1 fixes that by dividing every tokenizer's parallel Nepali token count by 
 A few surprises stood out:
 
 - **`Gemma 4 (262k)` and `Gemma 3 (262k)` are identical for Nepali** — both score **`2.13 t/lw`** (`1.64×`, 11.0 pages/8k, 8.0% matra splits, 100% exact round-trip). Vocab size shifted by one token (`262,144` vs `262,145`).
-- **`Qwen3.5-0.8B` (248k)** cuts `Qwen3` and `Qwen2.5`'s Nepali cost nearly in half (`6.44 → 3.30 t/lw`) with no embedding resize. On the 214 parallel pairs, it even beats [`sidskarki/qwen3-nepali-tokenizer`](https://huggingface.co/sidskarki/qwen3-nepali-tokenizer) (`2.79×`) because `sidskarki`'s added Nepali tokens lack `Ġ` leading-space prefixes.
+- **`Qwen3.5-0.8B` (248k)** cuts `Qwen3` and `Qwen2.5`'s Nepali cost nearly in half (`6.44 → 3.30 t/lw`) with no embedding resize. (I also spot-checked [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)'s `tokenizer-compat/tokenizer.json` — it keeps the exact same `248,077`-token vocabulary and Nepali splits as `Qwen3.5`.) On the 214 parallel pairs, it even beats [`sidskarki/qwen3-nepali-tokenizer`](https://huggingface.co/sidskarki/qwen3-nepali-tokenizer) (`2.79×`) because `sidskarki`'s added Nepali tokens lack `Ġ` leading-space prefixes.
 - **`HimalayaAI` [`BPE-128k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-128k-5b) / [`100k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-100k-5b) / [`64k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-64k-5b)** reach **`1.40–1.47 t/lw`** (`1.06×–1.15×` parity with English, **16.0–16.7 pages/8k**) at **23.6–25.2 MB/s** — 4.6× denser than Qwen3/2.5.
 
 ## What a Nepali word actually looks like split into tokens
