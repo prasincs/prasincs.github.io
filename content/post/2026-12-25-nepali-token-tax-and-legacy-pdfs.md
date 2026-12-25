@@ -34,12 +34,12 @@ If you just want the takeaway from benchmarking **17 tokenizers** on the same Ne
 
 | Goal | Best pick | Nepali cost (`÷o200k EN`) | Pages / 8k | Notes |
 | :--- | :--- | ---: | ---: | :--- |
-| **Best overall compression** | `HimalayaAI BPE-128k` | **1.06×** (`1.40 t/lw`) | **16.7** | Missing 6 rare chars (`ऐ`, `ऊ`, `ऋ`, `ः`, `॥`, ZWJ) |
-| **Best drop-in open LLM** | `Gemma 4 (262k)` / `Gemma 3 (262k)` | **1.64×** (`2.13 t/lw`) | **11.0** | Identical Nepali tokenization, 0 round-trip edits |
+| **Best overall compression** | [`HimalayaAI BPE-128k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-128k-5b) | **1.06×** (`1.40 t/lw`) | **16.7** | Missing 6 rare chars (`ऐ`, `ऊ`, `ऋ`, `ः`, `॥`, ZWJ) |
+| **Best drop-in open LLM** | [`Gemma 4 (262k)`](https://huggingface.co/unsloth/gemma-4-E2B-it) / [`Gemma 3 (262k)`](https://huggingface.co/unsloth/gemma-3-1b-it) | **1.64×** (`2.13 t/lw`) | **11.0** | Identical Nepali tokenization, 0 round-trip edits |
 | **Best API / fastest CPU** | `OpenAI o200k_base` (GPT-4o / o3) | **1.81×** (`2.28 t/lw`) | **10.3** | ~3× cheaper than GPT-4's `cl100k_base`, 45.3 MB/s |
-| **Smallest Indic vocab** | `Sarvam-1 (68k Indic)` | **1.97×** (`2.43 t/lw`) | **9.6** | Under a third the vocab size of Gemma |
-| **Best Qwen without resizing** | `Qwen3.5-0.8B (248k)` | **2.56×** (`3.30 t/lw`) | **7.1** | Cuts Qwen3 / Qwen2.5's cost nearly in half |
-| **Avoid for long Nepali text** | `Qwen3`, `Qwen2.5`, `cl100k_base` | **4.96×–5.34×** | **3.4–3.6** | 69%–78% of tokens split mid-character or mid-syllable |
+| **Smallest Indic vocab** | [`Sarvam-1 (68k Indic)`](https://huggingface.co/sarvamai/sarvam-1) | **1.97×** (`2.43 t/lw`) | **9.6** | Under a third the vocab size of Gemma |
+| **Best Qwen without resizing** | [`Qwen3.5-0.8B (248k)`](https://huggingface.co/Qwen/Qwen3.5-0.8B) | **2.56×** (`3.30 t/lw`) | **7.1** | Cuts Qwen3 / Qwen2.5's cost nearly in half |
+| **Avoid for long Nepali text** | [`Qwen3`](https://huggingface.co/Qwen/Qwen3-1.7B), [`Qwen2.5`](https://huggingface.co/Qwen/Qwen2.5-0.5B), `cl100k_base` | **4.96×–5.34×** | **3.4–3.6** | 69%–78% of tokens split mid-character or mid-syllable |
 
 ## Where `akshar` came from
 
@@ -69,8 +69,8 @@ That gives Python users Rust-level speed in a few lines: in this benchmark (`aks
 
 To keep the comparison reproducible and open to other Nepali or Indic NLP labs, I extracted it into [`nepali-tokenizer-bench`](https://github.com/prasincs/nepali-tokenizer-bench). It evaluates **17 revision-pinned tokenizers** across:
 
-- **355 grounded synthetic Nepali legal QA docs** from `chhatramani/nepal-legal-qa-benchmark_v1` (CC-BY-4.0, generated from 9 Nepali statutes, Markdown-stripped, 43,739 lexical words / 779 KB),
-- **214 unique parallel Nepali↔English pairs** (16 literal legal clauses + 198 deduplicated `Helsinki-NLP/opus-100` `en-ne` test pairs, 2,788 English reference tokens),
+- **355 grounded synthetic Nepali legal QA docs** from [`chhatramani/nepal-legal-qa-benchmark_v1`](https://huggingface.co/datasets/chhatramani/nepal-legal-qa-benchmark_v1) (CC-BY-4.0, generated from 9 Nepali statutes, Markdown-stripped, 43,739 lexical words / 779 KB),
+- **214 unique parallel Nepali↔English pairs** (16 literal legal clauses + 198 deduplicated [`Helsinki-NLP/opus-100`](https://huggingface.co/datasets/Helsinki-NLP/opus-100) `en-ne` test pairs, 2,788 English reference tokens),
 - **18 multi-font legacy TTF legal clauses** (*Preeti*, *Fontasy Himali TT*, *PCS NEPALI*, and *PUA `U+F0xx`*) with independent `expected_unicode` ground truth,
 - code-mixed Nepali + English legal citations (`Writ No. 079-WO-1024`, `CAR >= 8.50%`, BS dates), and Romanized Nepali.
 
@@ -85,8 +85,8 @@ Chart 1 fixes that by dividing every tokenizer's parallel Nepali token count by 
 A few surprises stood out:
 
 - **`Gemma 4 (262k)` and `Gemma 3 (262k)` are identical for Nepali** — both score **`2.13 t/lw`** (`1.64×`, 11.0 pages/8k, 8.0% matra splits, 100% exact round-trip). Vocab size shifted by one token (`262,144` vs `262,145`).
-- **`Qwen3.5-0.8B` (248k)** cuts `Qwen3` and `Qwen2.5`'s Nepali cost nearly in half (`6.44 → 3.30 t/lw`) with no embedding resize. On the 214 parallel pairs, it even beats `sidskarki/qwen3-nepali-tokenizer` (`2.79×`) because `sidskarki`'s added Nepali tokens lack `Ġ` leading-space prefixes.
-- **`HimalayaAI BPE-128k / 100k / 64k`** reach **`1.40–1.47 t/lw`** (`1.06×–1.15×` parity with English, **16.0–16.7 pages/8k**) at **23.6–25.2 MB/s** — 4.6× denser than Qwen3/2.5.
+- **`Qwen3.5-0.8B` (248k)** cuts `Qwen3` and `Qwen2.5`'s Nepali cost nearly in half (`6.44 → 3.30 t/lw`) with no embedding resize. On the 214 parallel pairs, it even beats [`sidskarki/qwen3-nepali-tokenizer`](https://huggingface.co/sidskarki/qwen3-nepali-tokenizer) (`2.79×`) because `sidskarki`'s added Nepali tokens lack `Ġ` leading-space prefixes.
+- **`HimalayaAI` [`BPE-128k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-128k-5b) / [`100k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-100k-5b) / [`64k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-64k-5b)** reach **`1.40–1.47 t/lw`** (`1.06×–1.15×` parity with English, **16.0–16.7 pages/8k**) at **23.6–25.2 MB/s** — 4.6× denser than Qwen3/2.5.
 
 ## Up to 78% split tokens — and four real bugs
 
@@ -94,17 +94,17 @@ A few surprises stood out:
 
 Devanagari builds each syllable (*akshara*) from a base consonant plus combining vowel marks (*matras* like `ा`, `ि`, `े`, `ु`) and *halant* (`्`), with each codepoint taking **3 UTF-8 bytes**. Checking every emitted token across all 355 docs uncovered four real issues:
 
-1. **Mid-character and matra splitting (`cl100k_base` 78.0%, `Qwen3/2.5` 69.4%, `Llama 3.2` 54.2%).** On `cl100k_base` and `Qwen3/2.5`, 57%–66% of emitted Nepali tokens aren't valid standalone UTF-8 characters (decoding individually to `\uFFFD`). On `Llama 3.2`, 52.9% start with a stranded matra or halant because its `\p{L}+` pre-tokenizer excludes `\p{M}` combining marks — gluing each matra onto the *next* consonant (`नेपाल` → `'न'`, `'ेप'`, `'ाल'`).
+1. **Mid-character and matra splitting (`cl100k_base` 78.0%, `Qwen3/2.5` 69.4%, [`Llama 3.2`](https://huggingface.co/unsloth/Llama-3.2-1B-Instruct) 54.2%).** On `cl100k_base` and `Qwen3/2.5`, 57%–66% of emitted Nepali tokens aren't valid standalone UTF-8 characters (decoding individually to `\uFFFD`). On `Llama 3.2`, 52.9% start with a stranded matra or halant because its `\p{L}+` pre-tokenizer excludes `\p{M}` combining marks — gluing each matra onto the *next* consonant (`नेपाल` → `'न'`, `'ेप'`, `'ाल'`).
 2. **Missing codepoints in the #1 winner (`HimalayaAI BPE-128k/100k/64k`, 2.1–2.2% byte-fallback).** Six valid Devanagari/Nepali characters — **`ऐ` (`U+0910`), `ऊ` (`U+090A`), `ऋ` (`U+090B`), `ः` (`U+0903`), `॥` (`U+0965`), and `U+200D` (ZWJ)** — are missing from the SentencePiece vocab, likely from `character_coverage < 1.0`. Every legal **`ऐन`** (*Act/Statute*) explodes into 5 tokens: `['▁', '<0xE0>', '<0xA4>', '<0x90>', 'न']`.
-3. **`NepBERTa` strips Devanagari vowel matras (`41,628` edits, 83.47% Devanagari preservation).** Its `vocab.txt` actually contains 27k+ matra-intact tokens (including `नेपाल`), **but the Hugging Face repo omits `tokenizer_config.json`**. Default `AutoTokenizer.from_pretrained("NepBERTa/NepBERTa")` falls back to `BertTokenizer(do_lower_case=True, strip_accents=None)` (which follows `do_lower_case=True`) and strips combining marks:
+3. **[`NepBERTa`](https://huggingface.co/NepBERTa/NepBERTa) strips Devanagari vowel matras (`41,628` edits, 83.47% Devanagari preservation).** Its `vocab.txt` actually contains 27k+ matra-intact tokens (including `नेपाल`), **but the Hugging Face repo omits `tokenizer_config.json`**. Default `AutoTokenizer.from_pretrained("NepBERTa/NepBERTa")` falls back to `BertTokenizer(do_lower_case=True, strip_accents=None)` (which follows `do_lower_case=True`) and strips combining marks:
    ```text
    IN : नेपाल सरकारको निर्णय अनुसार मिति २०८१/०४/१५ देखि यो नियमावली लागु हुनेछ ।
    OUT: नपाल सरकारको निरणय अनसार मिति २०८१ ०४ १५ दखि यो नियमावली लाग हनछ ।
    ```
    Passing `strip_accents=False` avoids it.
-4. **`XLM-RoBERTa-base` breaks Nepali eyelash-ra verbs (65 `whitespace_split` edits, 99.97% Dev+ZWJ preservation, 85% exact round-trip).** Its SentencePiece normalizer turns `U+200D` (ZWJ in standard Nepali verbs like `पुर्‍याउने`) into an ASCII space (`पुर् याउने`).
+4. **[`XLM-RoBERTa-base`](https://huggingface.co/xlm-roberta-base) breaks Nepali eyelash-ra verbs (65 `whitespace_split` edits, 99.97% Dev+ZWJ preservation, 85% exact round-trip).** Its SentencePiece normalizer turns `U+200D` (ZWJ in standard Nepali verbs like `पुर्‍याउने`) into an ASCII space (`पुर् याउने`).
 
-*(By contrast, `IndicBERTv2` preserves 100.0% of Devanagari characters with **0 matra/halant edits** — its `41,307` flagged edits come from raw WordPiece `##` prefixes and `/` spacing left on decoded subwords because its `tokenizer.json` has `"decoder": null`.)*
+*(By contrast, [`IndicBERTv2`](https://huggingface.co/ai4bharat/IndicBERTv2-MLM-only) preserves 100.0% of Devanagari characters with **0 matra/halant edits** — its `41,307` flagged edits come from raw WordPiece `##` prefixes and `/` spacing left on decoded subwords because its `tokenizer.json` has `"decoder": null`.)*
 
 ## Why legacy PDFs need a pre-tokenizer first
 
