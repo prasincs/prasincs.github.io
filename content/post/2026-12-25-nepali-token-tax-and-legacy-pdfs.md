@@ -67,7 +67,7 @@ That gives Python users Rust-level speed in a few lines: in this benchmark (`aks
 
 ## How the benchmark works
 
-To keep the comparison reproducible and open to other Nepali or Indic NLP labs, I extracted it into [`nepali-tokenizer-bench`](https://github.com/prasincs/nepali-tokenizer-bench). It evaluates **17 revision-pinned tokenizers** across:
+To keep the comparison reproducible and open to other Nepali or Indic NLP labs, I extracted it into [`nepali-tokenizer-bench`](https://github.com/prasincs/nepali-tokenizer-bench). I didn't run inference on any LLM or call hosted APIs like OpenAI or TogetherAI — I only downloaded each model's tokenizer files (`tokenizer.json`, `tokenizer_config.json`, or SentencePiece `.model`, a few MB each, pinned by 40-char commit SHA) and ran them **locally on CPU** across:
 
 - **355 grounded synthetic Nepali legal QA docs** from [`chhatramani/nepal-legal-qa-benchmark_v1`](https://huggingface.co/datasets/chhatramani/nepal-legal-qa-benchmark_v1) (CC-BY-4.0, generated from 9 Nepali statutes, Markdown-stripped, 43,739 lexical words / 779 KB),
 - **214 unique parallel Nepali↔English pairs** (16 literal legal clauses + 198 deduplicated [`Helsinki-NLP/opus-100`](https://huggingface.co/datasets/Helsinki-NLP/opus-100) `en-ne` test pairs, 2,788 English reference tokens),
@@ -87,6 +87,12 @@ A few surprises stood out:
 - **`Gemma 4 (262k)` and `Gemma 3 (262k)` are identical for Nepali** — both score **`2.13 t/lw`** (`1.64×`, 11.0 pages/8k, 8.0% matra splits, 100% exact round-trip). Vocab size shifted by one token (`262,144` vs `262,145`).
 - **`Qwen3.5-0.8B` (248k)** cuts `Qwen3` and `Qwen2.5`'s Nepali cost nearly in half (`6.44 → 3.30 t/lw`) with no embedding resize. On the 214 parallel pairs, it even beats [`sidskarki/qwen3-nepali-tokenizer`](https://huggingface.co/sidskarki/qwen3-nepali-tokenizer) (`2.79×`) because `sidskarki`'s added Nepali tokens lack `Ġ` leading-space prefixes.
 - **`HimalayaAI` [`BPE-128k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-128k-5b) / [`100k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-100k-5b) / [`64k`](https://huggingface.co/himalaya-ai/nepali-tokenizer-bpe-64k-5b)** reach **`1.40–1.47 t/lw`** (`1.06×–1.15×` parity with English, **16.0–16.7 pages/8k**) at **23.6–25.2 MB/s** — 4.6× denser than Qwen3/2.5.
+
+## What a Nepali word actually looks like split into tokens
+
+Before the full chart, here are the **exact emitted tokens** for three real Nepali words — *नेपाल* (Nepal), *ऐन* (Act/Statute), and *पुर्‍याउने* (delivering, with mandatory `U+200D` ZWJ):
+
+![Exact token splits for नेपाल, ऐन, and पुर्‍याउने across tokenizers](/assets/images/nepali-tokenizer/token_split_example.svg)
 
 ## Up to 78% split tokens — and four real bugs
 
