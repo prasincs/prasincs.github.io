@@ -41,6 +41,36 @@ figure.interactive iframe {
   .post-content img[src$=".svg"] { width: auto; min-width: 100%; max-width: none; }
 }
 
+/* Nepali tokenizer charts: scale cleanly to fit both folded phones and unfolded tablets without page overflow. */
+.post-content img[src*="/nepali-tokenizer/"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+@media screen and (max-width: 600px) {
+  .post-content p:has(> img[src*="/nepali-tokenizer/"]) {
+    overflow-x: visible;
+  }
+  .post-content img[src*="/nepali-tokenizer/"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Keep wide Markdown tables scrollable inside the viewport on folded/narrow phones. */
+@media screen and (max-width: 760px) {
+  .post-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 /* ==========================================
    Sticky Sidebar TOC with Scrollspy
    ========================================== */
