@@ -93,7 +93,7 @@ To keep the comparison reproducible and open to other Nepali or Indic NLP labs, 
 
 ## A 5× cost spread — measured fairly
 
-![Nepali token cost and normalized context density across 17 tokenizers](/assets/images/nepali-tokenizer/nepali_token_tax.svg)
+[![Nepali token cost and normalized context density across 17 tokenizers](/assets/images/nepali-tokenizer/nepali_token_tax.svg)](/assets/images/nepali-tokenizer/nepali_token_tax.svg)
 
 Comparing a tokenizer's Nepali count against *its own* English count can be misleading: a Nepali-only tokenizer like `NepBERTa` looks "~0.50× better than English" by token totals (`0.55×` by per-word ratio) only because it shreds English into 3.99 tokens per word.
 
@@ -109,11 +109,11 @@ A few surprises stood out:
 
 Before the full chart, here are the **exact emitted tokens** for three real Nepali words — *नेपाल* (Nepal), *ऐन* (Act/Statute), and *पुर्‍याउने* (delivering, with mandatory `U+200D` ZWJ):
 
-![Exact token splits for नेपाल, ऐन, and पुर्‍याउने across tokenizers](/assets/images/nepali-tokenizer/token_split_example.svg)
+[![Exact token splits for नेपाल, ऐन, and पुर्‍याउने across tokenizers](/assets/images/nepali-tokenizer/token_split_example.svg)](/assets/images/nepali-tokenizer/token_split_example.svg)
 
 ## Up to 78% split tokens — and four real bugs
 
-![Devanagari pre-tokenization fragmentation and per-document CPU throughput](/assets/images/nepali-tokenizer/akshara_split_and_speed.svg)
+[![Devanagari pre-tokenization fragmentation and per-document CPU throughput](/assets/images/nepali-tokenizer/akshara_split_and_speed.svg)](/assets/images/nepali-tokenizer/akshara_split_and_speed.svg)
 
 Devanagari builds each syllable (*akshara*) from a base consonant plus combining vowel marks (*matras* like `ा`, `ि`, `े`, `ु`) and *halant* (`्`), with each codepoint taking **3 UTF-8 bytes**. Checking every emitted token across all 355 docs uncovered four real issues:
 
@@ -141,7 +141,7 @@ Devanagari builds each syllable (*akshara*) from a base consonant plus combining
 
 ## Why legacy PDFs need a pre-tokenizer first
 
-![Legacy TTF Nepali token counts before and after akshar preprocessing](/assets/images/nepali-tokenizer/akshar_before_after.svg)
+[![Legacy TTF Nepali token counts before and after akshar preprocessing](/assets/images/nepali-tokenizer/akshar_before_after.svg)](/assets/images/nepali-tokenizer/akshar_before_after.svg)
 
 Across the 18 multi-font legacy legal clauses scored against independent `expected_unicode` ground truth:
 
