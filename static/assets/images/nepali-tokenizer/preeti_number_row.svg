@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 192" width="760" height="192" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif">
+<rect width="760" height="192" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="24" y="30" font-size="15.5" font-weight="700" fill="#0F172A">Why Preeti &quot;5&quot; Means छ (not ५): Legacy Number-Row Mapping</text>
+<text x="24" y="49" font-size="11.5" fill="#64748B">In Preeti / Kantipur / Fontasy Himali TT, Nepali digits (१–०) live on the Shift row; unshifted keys encode letters.</text>
+<rect x="28.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="36.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">!</text>
+<text x="83.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">१</text>
+<line x1="34.5" y1="95" x2="86.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="36.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">1</text>
+<text x="83.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">ज्ञ</text>
+<rect x="99.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="107.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">@</text>
+<text x="154.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">२</text>
+<line x1="105.5" y1="95" x2="157.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="107.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">2</text>
+<text x="154.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">द्द</text>
+<rect x="170.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="178.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">#</text>
+<text x="225.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">३</text>
+<line x1="176.5" y1="95" x2="228.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="178.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">3</text>
+<text x="225.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">घ</text>
+<rect x="241.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="249.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">$</text>
+<text x="296.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">४</text>
+<line x1="247.5" y1="95" x2="299.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="249.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">4</text>
+<text x="296.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">द्ध</text>
+<rect x="312.5" y="66" width="64" height="68" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="320.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">%</text>
+<text x="367.5" y="86" font-size="13" font-weight="600" fill="#B45309" text-anchor="end">५</text>
+<line x1="318.5" y1="95" x2="370.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="320.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">5</text>
+<text x="367.5" y="121" font-size="18" font-weight="700" fill="#065F46" text-anchor="end">छ</text>
+<rect x="383.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="391.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">^</text>
+<text x="438.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">६</text>
+<line x1="389.5" y1="95" x2="441.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="391.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">6</text>
+<text x="438.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">ट</text>
+<rect x="454.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="462.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">&amp;</text>
+<text x="509.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">७</text>
+<line x1="460.5" y1="95" x2="512.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="462.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">7</text>
+<text x="509.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">ठ</text>
+<rect x="525.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="533.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">*</text>
+<text x="580.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">८</text>
+<line x1="531.5" y1="95" x2="583.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="533.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">8</text>
+<text x="580.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">ड</text>
+<rect x="596.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="604.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">(</text>
+<text x="651.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">९</text>
+<line x1="602.5" y1="95" x2="654.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="604.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">9</text>
+<text x="651.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">ढ</text>
+<rect x="667.5" y="66" width="64" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="675.5" y="84" font-size="10.5" fill="#64748B" font-family="ui-monospace, Menlo, monospace">)</text>
+<text x="722.5" y="86" font-size="13" font-weight="600" fill="#475569" text-anchor="end">०</text>
+<line x1="673.5" y1="95" x2="725.5" y2="95" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="675.5" y="118" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, Menlo, monospace">0</text>
+<text x="722.5" y="121" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">ण</text>
+<text x="24" y="160" font-size="11.5" fill="#334155">Example:  <tspan font-family="ui-monospace, Menlo, monospace" fill="#0F172A">clgjfo{ 5 .</tspan>  →  <tspan font-weight="600" fill="#065F46">अनिवार्य छ ।</tspan>  (&quot;is mandatory&quot;)   ·   Shift+<tspan font-family="ui-monospace, Menlo, monospace">5</tspan> (<tspan font-family="ui-monospace, Menlo, monospace">%</tspan>)  →  <tspan font-weight="600" fill="#B45309">५</tspan>  (five)</text>
+<text x="24" y="178" font-size="10.2" fill="#94A3B8">In mixed English context (e.g. &quot;Section 5 .&quot; or &quot;CAR 5%&quot;), akshar preserves ASCII 5 verbatim.</text>
+</svg>

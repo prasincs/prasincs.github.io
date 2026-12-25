@@ -147,6 +147,9 @@ Across the 18 multi-font legacy legal clauses scored against independent `expect
 
 - **`akshar v0.82.0`** auto-detected **18/18 (100.0%)** fonts correctly and cut **`1,027` raw akshara edits (dominant: `latin_mistranscode`, 770) → `0` edits**.
 - Adding independent ground truth paid off immediately: on `v0.81.0`, it caught two clauses where standalone Preeti `5` (the letter `छ`, as in the common ending `छ ।`) stayed ASCII `5` in `transcode_mixed`. Fixing that in [`akshar` PR #85](https://github.com/prasincs/akshar/pull/85) (`v0.82.0`) dropped post-`akshar` edits from `2 → 0`.
+- Why does `5` mean `छ` instead of *five* (`५`)? In the Preeti keyboard layout (see `akshar`'s [mapping table](https://github.com/prasincs/akshar/blob/main/crates/akshar-transcode/src/map.json)), **Nepali digits live on the Shift row** (`! @ # $ % ...` → `१ २ ३ ४ ५ ...`), while unshifted number keys encode Nepali consonants and conjuncts:
+
+[![Preeti number-row keyboard mapping showing why unshifted 5 renders as छ and Shift+5 (%) renders as ५](/assets/images/nepali-tokenizer/preeti_number_row.svg)](/assets/images/nepali-tokenizer/preeti_number_row.svg)
 - For **HimalayaAI BPE-128k**, running `akshar` first cuts **5.09 garbage ASCII tokens/word → 1.35 canonical Nepali tokens/word (−73.4%)**.
 - Look at the right side of the chart too: on `Qwen3`, `Qwen2.5`, and `cl100k_base`, the "after `akshar`" bar is actually *taller* (`4.74 → 6.57`) — because 1-byte ASCII gibberish looks artificially cheaper than 3-byte UTF-8 Devanagari to a byte-level BPE (Byte-Pair Encoding) tokenizer that splits unfamiliar UTF-8 sequences into individual bytes.
 
