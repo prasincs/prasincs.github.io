@@ -129,6 +129,16 @@ Devanagari builds each syllable (*akshara*) from a base consonant plus combining
 
 *(By contrast, [`IndicBERTv2`](https://huggingface.co/ai4bharat/IndicBERTv2-MLM-only) preserves 100.0% of Devanagari characters with **0 matra/halant edits** — its `41,307` flagged edits come from raw WordPiece `##` prefixes and `/` spacing left on decoded subwords because its `tokenizer.json` has `"decoder": null`.)*
 
+### Round-trip error breakdown (`classify_akshara_errors`, 355 docs)
+
+14 of the 17 tokenizers score **`0` round-trip edits** (including `Llama 3.2`, `Qwen3`, and `cl100k_base` — their fragmentation happens *inside* the token sequence, not on `decode(encode(x))`). The taxonomy separates real data loss from cosmetic decoder quirks on the 3 that don't:
+
+| Tokenizer | Total edits | Dev+ZWJ pres. | Main categories | What it means |
+| :--- | ---: | ---: | :--- | :--- |
+| **[`NepBERTa`](https://huggingface.co/NepBERTa/NepBERTa)** | **41,628** | **83.47%** | `matra_order`: 17,155 · `conjunct_halant`: 13,337 · `reph_r`: 7,474 · `nukta_bindu`: 2,043 | **Real data loss** (96.1% combining-mark deletions from omitted `tokenizer_config.json`; pass `strip_accents=False`). |
+| **[`IndicBERTv2`](https://huggingface.co/ai4bharat/IndicBERTv2-MLM-only)** | **41,307** | **100.0%** | `latin_mistranscode`: 26,560 · `whitespace_split`: 14,607 · `punctuation_other`: 140 | **Cosmetic decoder quirk** (`"decoder": null` leaves raw `##` prefixes; 0 Devanagari edits). |
+| **[`XLM-RoBERTa-base`](https://huggingface.co/xlm-roberta-base)** | **65** | **99.97%** | `whitespace_split`: 65 | **ZWJ → space** (splits Nepali eyelash-ra verbs like `पुर्‍याउने` into `पुर् याउने`). |
+
 ## Why legacy PDFs need a pre-tokenizer first
 
 ![Legacy TTF Nepali token counts before and after akshar preprocessing](/assets/images/nepali-tokenizer/akshar_before_after.svg)
