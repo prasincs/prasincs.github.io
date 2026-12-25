@@ -47,7 +47,7 @@ This benchmark grew out of [**akshar**](https://github.com/prasincs/akshar), an 
 
 The core engine is **100% pure Rust**: PDF extraction, legacy TTF font auto-detection and transcoding, a Devanagari error taxonomy (`classify_akshara_errors`), and a `varnavinyas`-powered Nepali grammar check. Because it compiles to both native code and WebAssembly, the same library runs as a standalone desktop/CLI binary and as a zero-backend app in the browser at [nextdoorhacker.com/akshar/](https://nextdoorhacker.com/akshar/).
 
-You don't need to write Rust — or even install a Rust compiler — to use it. We publish prebuilt **`abi3-py311` Python wheels** (Linux `x86_64`/`aarch64` and macOS `arm64`, with PDF support included) on every GitHub Release. Python calls the Rust library **directly in-process via PyO3** — no HTTP server, no subprocess overhead, and works straight inside Google Colab:
+You don't need to write Rust — or even install a Rust compiler — to use it. I publish prebuilt **`abi3-py311` Python wheels** (Linux `x86_64`/`aarch64` and macOS `arm64`, with PDF support included) on every GitHub Release. Python calls the Rust library **directly in-process via PyO3** — no HTTP server, no subprocess overhead, and works straight inside Google Colab:
 
 ```bash
 curl -fsSL https://github.com/prasincs/akshar/releases/download/v0.82.0/pip-links.html -o /tmp/akshar-links.html
