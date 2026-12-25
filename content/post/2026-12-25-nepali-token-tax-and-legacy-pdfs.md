@@ -24,9 +24,26 @@ If you open a Nepali government PDF — a law, a Supreme Court ruling, a Nepal G
 g]kfn ;/sf/sf] lg0f{o cg';f/ ldlt @)*!÷)$÷!% b]lv of] lgodfjnL nfu' x'g]5 .
 ```
 
-Decades of official Nepali documents use legacy ASCII-mapped TrueType fonts (*Preeti*, *Kantipur*, *Fontasy Himali TT*, *PCS NEPALI*) or Private Use Area codepoints instead of Unicode Devanagari. Every LLM tokenizer encodes that line straight into **4.4–5.4 garbage tokens per word**.
+Decades of official Nepali documents use legacy ASCII-mapped TrueType fonts (*Preeti*, *Kantipur*, *Fontasy Himali TT*, *PCS NEPALI*) or [Unicode Private Use Area (PUA)](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-23/#G19498) codepoints (`U+F0xx`) instead of standard [Unicode Devanagari](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/#G12302). Those font files draw Devanagari shapes inside ordinary ASCII slots: a human with the font installed reads *नेपाल*, while copy-paste and every LLM tokenizer see the meaningless ASCII string `g]kfn`.
 
-And even after you recover clean Unicode (*"नेपाल सरकारको निर्णय अनुसार..."*), tokenizers still disagree by **5.03×** from best to worst (**5.34×** vs. an English reference) — while several widely used models silently corrupt Devanagari characters during tokenization.
+I call those **garbage tokens** — tokens that carry none of the actual Nepali letters or meaning because they were encoded from font-hacked ASCII noise (for example, `g]kfn` splits into meaningless Latin/punctuation tokens like `g`, `]`, `k`, `f`, `n`). Every tokenizer in this benchmark burns **4.4–5.4 garbage tokens per word** on that line.
+
+And even after you recover clean Unicode (*"नेपाल सरकारको निर्णय अनुसार..."*), tokenizers still disagree by **5.03×** from best to worst (**5.34×** vs. an English reference) — while several widely used models silently corrupt Devanagari characters when encoding and decoding back.
+
+## Terms used in this post (quick CS primer)
+
+If you have a CS degree, you already know UTF-8, ASCII, and Python wheels. These are the few domain-specific terms used below:
+
+| Term | Plain-English meaning |
+| :--- | :--- |
+| **`t/lw`** | *Tokens per lexical word* — average subword pieces per real word (ignoring standalone punctuation like the Nepali period `।`). Lower is denser. |
+| **Garbage token** | A token emitted from legacy font-hacked ASCII text (`g]kfn` instead of `नेपाल`) that only looks like Nepali with that font installed. |
+| **Pages / 8k** | Estimated Nepali pages fitting inside an 8,192-token context window (assuming 350 lexical words per page). Higher is better. |
+| **Matra & halant (`\p{M}`)** | Unicode *combining marks* that attach to Devanagari consonants — vowel signs (`ा`, `ि`, `े`, `ु`) and the joiner/virama (`्`) that forms half-consonants and conjuncts. |
+| **ZWJ (`U+200D`)** | Invisible [*Zero Width Joiner*](https://www.unicode.org/faq/indic.html). In Nepali, it tells the renderer to draw the curved *eyelash-ra* form (as in `पुर्‍याउने`) instead of placing `र` above the next letter. |
+| **Byte-fallback & `\uFFFD`** | When a character isn't in a tokenizer's vocabulary, [SentencePiece](https://github.com/google/sentencepiece)/BPE falls back to raw UTF-8 byte tokens like `<0xE0>`. Decoding one byte token alone yields the Unicode [replacement character](https://www.unicode.org/glossary/#replacement_character) (`\uFFFD`). |
+| **Round-trip edits** | Differences between the original text and `decode(encode(text))`. Clean tokenizers score `0`. |
+| **PyO3 & `abi3-py311`** | [PyO3](https://pyo3.rs/) lets Python call compiled Rust functions directly in-process. `abi3-py311` means a single prebuilt wheel runs on Python 3.11, 3.12, 3.13+ without recompiling. |
 
 ## Short version: what should you pick?
 
@@ -121,7 +138,7 @@ Across the 18 multi-font legacy legal clauses scored against independent `expect
 - **`akshar v0.82.0`** auto-detected **18/18 (100.0%)** fonts correctly and cut **`1,027` raw akshara edits (dominant: `latin_mistranscode`, 770) → `0` edits**.
 - Adding independent ground truth paid off immediately: on `v0.81.0`, it caught two clauses where standalone Preeti `5` (the letter `छ`, as in the common ending `छ ।`) stayed ASCII `5` in `transcode_mixed`. Fixing that in [`akshar` PR #85](https://github.com/prasincs/akshar/pull/85) (`v0.82.0`) dropped post-`akshar` edits from `2 → 0`.
 - For **HimalayaAI BPE-128k**, running `akshar` first cuts **5.09 garbage ASCII tokens/word → 1.35 canonical Nepali tokens/word (−73.4%)**.
-- Look at the right side of the chart too: on `Qwen3`, `Qwen2.5`, and `cl100k_base`, the "after `akshar`" bar is actually *taller* (`4.74 → 6.57`) — because 1-byte ASCII gibberish looks artificially cheaper than 3-byte UTF-8 Devanagari to a byte-splitting BPE.
+- Look at the right side of the chart too: on `Qwen3`, `Qwen2.5`, and `cl100k_base`, the "after `akshar`" bar is actually *taller* (`4.74 → 6.57`) — because 1-byte ASCII gibberish looks artificially cheaper than 3-byte UTF-8 Devanagari to a byte-level BPE (Byte-Pair Encoding) tokenizer that splits unfamiliar UTF-8 sequences into individual bytes.
 
 ## Run it yourself (zero Rust)
 
