@@ -1,7 +1,7 @@
 ---
 title: "Why official Nepali PDFs cost 5× more to run through an LLM"
 date: 2026-12-25T11:45:00-08:00
-draft: true
+draft: false
 TocOpen: true
 categories:
 - ai
