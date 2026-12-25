@@ -1,5 +1,5 @@
 ---
-title: "The 5× Nepali token tax, and four real bugs across 17 LLM tokenizers"
+title: "Why official Nepali PDFs cost 5× more to run through an LLM"
 date: 2026-12-25T11:45:00-08:00
 draft: true
 TocOpen: true
@@ -18,15 +18,19 @@ tags:
 
 > **Disclaimer:** An early draft of this post was generated with AI assistance from my benchmark results and records. I edited it from there.
 
-If you work with Nepali legal documents — laws, court rulings, Nepal Gazette (*Rajpatra*) scans, or banking directives — you hit two problems before you ever train or prompt a model.
+If you open a Nepali government PDF — a law, a Supreme Court ruling, a Nepal Gazette (*Rajpatra*) notice — and copy a sentence out of it, you don't get Nepali. You get this:
 
-First, decades of official PDFs aren't stored as readable Unicode Devanagari. They use old ASCII-mapped fonts (*Preeti*, *Kantipur*, *Fontasy Himali TT*, *PCS NEPALI*) or Private Use Area codepoints, so *"नेपाल सरकारको निर्णय अनुसार..."* sits inside the PDF text layer as gibberish like `g]kfn ;/sf/sf] lg0f{o cg';f/ ...`. Every LLM tokenizer turns that straight into garbage tokens.
+```text
+g]kfn ;/sf/sf] lg0f{o cg';f/ ldlt @)*!÷)$÷!% b]lv of] lgodfjnL nfu' x'g]5 .
+```
 
-Second, even on clean Unicode Nepali, tokenizers disagree wildly on how many tokens a sentence costs — a **5.03× spread** from best to worst (**5.34×** vs. an English reference) — and a few popular models silently corrupt Devanagari characters during tokenization.
+Decades of official Nepali documents use legacy ASCII-mapped TrueType fonts (*Preeti*, *Kantipur*, *Fontasy Himali TT*, *PCS NEPALI*) or Private Use Area codepoints instead of Unicode Devanagari. Every LLM tokenizer encodes that line straight into **4.4–5.4 garbage tokens per word**.
+
+And even after you recover clean Unicode (*"नेपाल सरकारको निर्णय अनुसार..."*), tokenizers still disagree by **5.03×** from best to worst (**5.34×** vs. an English reference) — while several widely used models silently corrupt Devanagari characters during tokenization.
 
 ## Short version: what should you pick?
 
-If you just want the takeaway from benchmarking **17 tokenizers** on the same Nepali legal corpus:
+If you just want the takeaway from benchmarking **17 tokenizers** on the same Nepali legal corpus (or want to submit yours — just add one entry to [`tokenizers.json`](https://github.com/prasincs/nepali-tokenizer-bench/blob/main/tokenizers.json) and open a PR):
 
 | Goal | Best pick | Nepali cost (`÷o200k EN`) | Pages / 8k | Notes |
 | :--- | :--- | ---: | ---: | :--- |
