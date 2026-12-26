@@ -150,6 +150,15 @@ Across the 18 multi-font legacy legal clauses scored against independent `expect
 - Why does `5` mean `छ` instead of *five* (`५`)? In the Preeti keyboard layout (see `akshar`'s [mapping table](https://github.com/prasincs/akshar/blob/main/crates/akshar-transcode/src/map.json)), **Nepali digits live on the Shift row** (`! @ # $ % ...` → `१ २ ३ ४ ५ ...`), while unshifted number keys encode Nepali consonants and conjuncts:
 
 [![Preeti number-row keyboard mapping showing why unshifted 5 renders as छ and Shift+5 (%) renders as ५](/assets/images/nepali-tokenizer/preeti_number_row.svg)](/assets/images/nepali-tokenizer/preeti_number_row.svg)
+
+Other legacy Nepali fonts have conflicting layouts too, which is why font auto-detection matters (and why `akshar`'s `5 → छ` rule explicitly skips digit-as-digit fonts):
+
+| Font family | Number-row quirk | Other notable quirks |
+| :--- | :--- | :--- |
+| **Preeti / Kantipur / Sagarmatha / Kanchan** | Unshifted `1–0` are letters (`5` = `छ`, `0` = `ण`, `8` = `ड`); digits `१–०` live on `Shift` (`!–)`). | Uses extended Latin-1 slots (`´`, `«`, `å`, `¿`, `÷`) for conjuncts and date slashes (`@)*!÷)$÷!%` → `२०८१/०४/१५`). |
+| **Fontasy Himali TT** *(incl. ARAP 11)* | **Digits-as-digits:** `(1)` → `(१)`, `(2)` → `(२)`. | Uses `*` for `ड`, `=` for `.`, and `^` for `ट` (`*f= /fd` → `डा. राम`, `/fi^«` → `राष्ट्र`). |
+| **PCS NEPALI** | **Digits-as-digits:** `(1)` → `(१)`. | Maps `्र`/`ण` onto punctuation slots (`k<df)f lg)f{o` → `प्रमाण निर्णय`). |
+| **PUA-shifted PDFs (`U+F0xx`)** | Underlying font layout shifted by **`+0xF000`**. | Copy-pasting produces invisible Private Use Area codepoints (`\uf067\uf05d\uf06b\uf066\uf06e` → `g]kfn` → `नेपाल`). |
 - For **HimalayaAI BPE-128k**, running `akshar` first cuts **5.09 garbage ASCII tokens/word → 1.35 canonical Nepali tokens/word (−73.4%)**.
 - Look at the right side of the chart too: on `Qwen3`, `Qwen2.5`, and `cl100k_base`, the "after `akshar`" bar is actually *taller* (`4.74 → 6.57`) — because 1-byte ASCII gibberish looks artificially cheaper than 3-byte UTF-8 Devanagari to a byte-level BPE (Byte-Pair Encoding) tokenizer that splits unfamiliar UTF-8 sequences into individual bytes.
 
