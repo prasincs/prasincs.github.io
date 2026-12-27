@@ -236,13 +236,28 @@ figure.interactive iframe {
 .home-split {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.25rem;
+  gap: 2rem;
   align-items: start;
+}
+
+/* Go side-by-side on wider phones (landscape / foldables), tablets, and desktop */
+@media screen and (min-width: 640px) {
+  .home-split {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.5rem;
+  }
+
+  .home-split .home-projects {
+    min-width: 0;
+  }
+
+  .home-split .home-writing {
+    min-width: 0;
+  }
 }
 
 @media screen and (min-width: 960px) {
   .home-split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: 2.5rem;
   }
 
