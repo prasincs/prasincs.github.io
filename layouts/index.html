@@ -3,63 +3,122 @@
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
 {{- $paginator := .Paginate $pages }}
+{{- $isFirstPage := eq $paginator.PageNumber 1 }}
+{{- $hasProjects := and $isFirstPage site.Data.projects.items }}
 
-{{- if and (eq $paginator.PageNumber 1) (not .Site.Params.disableHomeInfo) }}
+{{- if and $isFirstPage (not .Site.Params.disableHomeInfo) }}
+<div class="home-hero">
   {{- partial "home_info.html" . }}
+</div>
 {{- end }}
 
-{{- if and (eq $paginator.PageNumber 1) site.Data.projects.items }}
-<section class="home-section home-projects" id="projects" aria-labelledby="projects-heading">
-  <div class="home-section-header">
-    <h2 id="projects-heading">Projects &amp; Research</h2>
-  </div>
-  <div class="project-grid">
-    {{- range site.Data.projects.items }}
-    {{- $isExternal := or (hasPrefix .url "http://") (hasPrefix .url "https://") }}
-    <article class="project-card">
-      <div class="project-card-top">
-        <h3 class="project-card-title">
-          <a href="{{ .url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a>
-        </h3>
-        {{- with .kind }}
-        <span class="project-card-kind">{{ . }}</span>
-        {{- end }}
-      </div>
-      <p class="project-card-desc">{{ .description }}</p>
-      {{- if or .tags .links }}
-      <div class="project-card-footer">
-        {{- with .tags }}
-        <ul class="project-card-tags">
-          {{- range . }}
-          <li>{{ . }}</li>
+{{- if $hasProjects }}
+<div class="home-split">
+  <section class="home-section home-projects" id="projects" aria-labelledby="projects-heading">
+    <div class="home-section-header">
+      <h2 id="projects-heading">Projects &amp; Research</h2>
+      <span class="home-section-count">{{ len site.Data.projects.items }}</span>
+    </div>
+    <div class="project-list">
+      {{- range site.Data.projects.items }}
+      {{- $isExternal := or (hasPrefix .url "http://") (hasPrefix .url "https://") }}
+      <article class="project-card">
+        <div class="project-card-top">
+          <h3 class="project-card-title">
+            <a href="{{ .url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a>
+          </h3>
+          {{- with .kind }}
+          <span class="project-card-kind">{{ . }}</span>
           {{- end }}
-        </ul>
-        {{- end }}
-        {{- with .links }}
-        <div class="project-card-links">
-          {{- range . }}
-          {{- $linkExternal := or (hasPrefix .url "http://") (hasPrefix .url "https://") }}
-          <a href="{{ .url }}"{{ if $linkExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}&nbsp;↗</a>
+        </div>
+        <p class="project-card-desc">{{ .description }}</p>
+        {{- if or .tags .links }}
+        <div class="project-card-footer">
+          {{- with .tags }}
+          <ul class="project-card-tags">
+            {{- range . }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+          {{- end }}
+          {{- with .links }}
+          <div class="project-card-links">
+            {{- range . }}
+            {{- $linkExternal := or (hasPrefix .url "http://") (hasPrefix .url "https://") }}
+            <a href="{{ .url }}"{{ if $linkExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}&nbsp;↗</a>
+            {{- end }}
+          </div>
           {{- end }}
         </div>
         {{- end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="home-section home-writing" id="writing" aria-labelledby="writing-heading">
+    <div class="home-section-header">
+      <h2 id="writing-heading">Recent Writing</h2>
+      <a class="home-section-more" href="{{ "archives/" | relURL }}">All posts →</a>
+    </div>
+
+    {{- range $index, $page := $paginator.Pages }}
+    <article class="post-entry">
+      {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+      {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
+      <header class="entry-header">
+        <h3 class="entry-hint-parent">
+          {{- .Title }}
+          {{- if .Draft }}
+          <span class="entry-hint" title="Draft">
+            <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 -960 960 960" fill="currentColor">
+              <path
+                d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+            </svg>
+          </span>
+          {{- end }}
+        </h3>
+      </header>
+      {{- if (ne (.Param "hideSummary") true) }}
+      <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
       </div>
       {{- end }}
+      {{- if not (.Param "hideMeta") }}
+      <footer class="entry-footer">
+        {{- partial "post_meta.html" . -}}
+      </footer>
+      {{- end }}
+      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
     </article>
     {{- end }}
-  </div>
-</section>
-{{- end }}
 
+    {{- if gt $paginator.TotalPages 1 }}
+    <footer class="page-footer">
+      <nav class="pagination">
+        {{- if $paginator.HasPrev }}
+        <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">
+          «&nbsp;{{ i18n "prev_page" }}&nbsp;
+          {{- if (.Param "ShowPageNums") }}
+          {{- sub $paginator.PageNumber 1 }}/{{ $paginator.TotalPages }}
+          {{- end }}
+        </a>
+        {{- end }}
+        {{- if $paginator.HasNext }}
+        <a class="next" href="{{ $paginator.Next.URL | absURL }}">
+          {{- i18n "next_page" }}&nbsp;
+          {{- if (.Param "ShowPageNums") }}
+          {{- add 1 $paginator.PageNumber }}/{{ $paginator.TotalPages }}
+          {{- end }}&nbsp;»
+        </a>
+        {{- end }}
+      </nav>
+    </footer>
+    {{- end }}
+  </section>
+</div>
+{{- else }}
 <section class="home-section home-writing" id="writing" aria-labelledby="writing-heading">
-  {{- if eq $paginator.PageNumber 1 }}
-  <div class="home-section-header">
-    <h2 id="writing-heading">Recent Writing</h2>
-    <a class="home-section-more" href="{{ "archives/" | relURL }}">All posts →</a>
-  </div>
-  {{- end }}
-
-  {{- $term := .Data.Term }}
   {{- range $index, $page := $paginator.Pages }}
   <article class="post-entry">
     {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
@@ -113,6 +172,7 @@
     {{- end }}
   </nav>
 </footer>
+{{- end }}
 {{- end }}
 
 {{- end }}{{/* end main */}}
