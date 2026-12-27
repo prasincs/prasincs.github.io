@@ -232,3 +232,357 @@ figure.interactive iframe {
 .post-content mtable[columnalign^="right left"] > mtr > mtd:nth-child(even) { text-align: left; }
 .post-content mtable[columnalign^="right"] > mtr > mtd:first-child,
 .post-content mtable[columnalign^="right left"] > mtr > mtd:nth-child(odd) { text-align: right; }
+
+/* ==========================================
+   Landing Page: Split Projects & Writing
+   ========================================== */
+
+/* Give the homepage room for a side-by-side layout without widening blog posts. */
+@media screen and (min-width: 1024px) {
+  .main:has(.home-split) {
+    max-width: 1120px;
+  }
+}
+
+.home-hero .first-entry.home-info {
+  min-height: auto;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-hero .first-entry.home-info .entry-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+.home-hero .first-entry.home-info .entry-content {
+  max-width: 68ch;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.home-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Go side-by-side on wider phones (landscape / foldables), tablets, and desktop */
+@media screen and (min-width: 640px) {
+  .home-split {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.5rem;
+  }
+
+  .home-split .home-projects {
+    min-width: 0;
+  }
+
+  .home-split .home-writing {
+    min-width: 0;
+  }
+}
+
+@media screen and (min-width: 960px) {
+  .home-split {
+    gap: 2.5rem;
+  }
+
+  .home-projects {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.home-section {
+  margin: 0 0 2rem;
+}
+
+.home-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-section-header h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.home-section-count {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+
+.home-section-more {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-section-more:hover {
+  color: var(--primary);
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.project-card {
+  --card-accent: var(--secondary);
+  --card-tint: transparent;
+  --card-tag-bg: var(--code-bg);
+  --card-tag-color: var(--secondary);
+  display: flex;
+  flex-direction: column;
+  padding: 0.95rem 1.1rem;
+  background: linear-gradient(135deg, var(--card-tint), var(--entry) 72%);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--card-accent);
+  border-radius: var(--radius, 8px);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-card:hover {
+  border-color: var(--card-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px -8px var(--card-accent);
+}
+
+/* Per-project accent themes (light mode defaults) */
+.project-card--indigo {
+  --card-accent: #4f46e5;
+  --card-tint: rgba(79, 70, 229, 0.06);
+  --card-tag-bg: rgba(79, 70, 229, 0.1);
+  --card-tag-color: #3730a3;
+}
+
+.project-card--emerald {
+  --card-accent: #059669;
+  --card-tint: rgba(5, 150, 105, 0.06);
+  --card-tag-bg: rgba(5, 150, 105, 0.1);
+  --card-tag-color: #065f46;
+}
+
+.project-card--amber {
+  --card-accent: #d97706;
+  --card-tint: rgba(217, 119, 6, 0.06);
+  --card-tag-bg: rgba(217, 119, 6, 0.11);
+  --card-tag-color: #92400e;
+}
+
+.project-card--sky {
+  --card-accent: #0284c7;
+  --card-tint: rgba(2, 132, 199, 0.06);
+  --card-tag-bg: rgba(2, 132, 199, 0.1);
+  --card-tag-color: #075985;
+}
+
+.project-card--violet {
+  --card-accent: #7c3aed;
+  --card-tint: rgba(124, 58, 237, 0.06);
+  --card-tag-bg: rgba(124, 58, 237, 0.1);
+  --card-tag-color: #5b21b6;
+}
+
+.project-card--rose {
+  --card-accent: #e11d48;
+  --card-tint: rgba(225, 29, 72, 0.06);
+  --card-tag-bg: rgba(225, 29, 72, 0.1);
+  --card-tag-color: #9f1239;
+}
+
+.project-card--teal {
+  --card-accent: #0d9488;
+  --card-tint: rgba(13, 148, 136, 0.06);
+  --card-tag-bg: rgba(13, 148, 136, 0.1);
+  --card-tag-color: #115e59;
+}
+
+/* Dark mode tuning */
+[data-theme="dark"] .project-card--indigo {
+  --card-accent: #818cf8;
+  --card-tint: rgba(129, 140, 248, 0.11);
+  --card-tag-bg: rgba(129, 140, 248, 0.16);
+  --card-tag-color: #c7d2fe;
+}
+
+[data-theme="dark"] .project-card--emerald {
+  --card-accent: #34d399;
+  --card-tint: rgba(52, 211, 153, 0.1);
+  --card-tag-bg: rgba(52, 211, 153, 0.15);
+  --card-tag-color: #a7f3d0;
+}
+
+[data-theme="dark"] .project-card--amber {
+  --card-accent: #fbbf24;
+  --card-tint: rgba(251, 191, 36, 0.1);
+  --card-tag-bg: rgba(251, 191, 36, 0.14);
+  --card-tag-color: #fde68a;
+}
+
+[data-theme="dark"] .project-card--sky {
+  --card-accent: #38bdf8;
+  --card-tint: rgba(56, 189, 248, 0.1);
+  --card-tag-bg: rgba(56, 189, 248, 0.15);
+  --card-tag-color: #bae6fd;
+}
+
+[data-theme="dark"] .project-card--violet {
+  --card-accent: #a78bfa;
+  --card-tint: rgba(167, 139, 250, 0.11);
+  --card-tag-bg: rgba(167, 139, 250, 0.16);
+  --card-tag-color: #ddd6fe;
+}
+
+[data-theme="dark"] .project-card--rose {
+  --card-accent: #fb7185;
+  --card-tint: rgba(251, 113, 133, 0.11);
+  --card-tag-bg: rgba(251, 113, 133, 0.16);
+  --card-tag-color: #fecdd3;
+}
+
+[data-theme="dark"] .project-card--teal {
+  --card-accent: #2dd4bf;
+  --card-tint: rgba(45, 212, 191, 0.1);
+  --card-tag-bg: rgba(45, 212, 191, 0.15);
+  --card-tag-color: #99f6e4;
+}
+
+.project-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.project-card-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.project-card-title a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.project-card-title a:hover {
+  color: var(--card-accent);
+  text-decoration: underline;
+}
+
+.project-card-kind {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--card-accent);
+}
+
+.project-card-desc {
+  margin: 0 0 0.7rem;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: var(--content);
+}
+
+.project-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-card-tags li {
+  font-size: 0.69rem;
+  font-weight: 500;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--card-tag-bg);
+  color: var(--card-tag-color);
+}
+
+.project-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.project-card-links a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--card-accent);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.project-card-links a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Harmonize Recent Writing cards inside the split view */
+.home-split .home-writing .post-entry {
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 8px);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-split .home-writing .post-entry:hover {
+  border-color: var(--secondary);
+  transform: translateY(-1px);
+}
+
+.home-split .home-writing .entry-header h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.home-split .home-writing .entry-content {
+  margin: 0.4rem 0 0.5rem;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  -webkit-line-clamp: 3;
+}
+
+.home-split .home-writing .entry-footer {
+  font-size: 0.78rem;
+}
+
+.home-split .home-writing .page-footer {
+  margin-top: 1.25rem;
+}
