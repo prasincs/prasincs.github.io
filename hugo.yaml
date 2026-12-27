@@ -46,6 +46,9 @@ enableEmoji: true
 # Menu
 menu:
   main:
+    - name: Projects
+      url: /#projects
+      weight: 3
     - name: Archive
       url: /archives/
       weight: 5
@@ -62,15 +65,15 @@ menu:
 # PaperMod theme configuration
 params:
   env: production
-  description: "Personal blog about software development, distributed systems, and technology"
+  description: "Software systems, security, formal verification, and applied AI research"
   author: NextDoorHacker
 
   # Home page
   homeInfoParams:
     Title: "NextDoorHacker"
     Content: >
-      Personal blog about software development, distributed systems, and technology.
-      Writing about Go, distributed systems, cloud infrastructure, and engineering practices.
+      Prasanna Gautam — building systems software, open-source security tooling, and local AI workflows.
+      Exploring transaction parsing, formal verification, GPU optimization, and engineering with agents.
 
   # Social links
   socialIcons:

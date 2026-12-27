@@ -1,0 +1,72 @@
+# Featured projects and research displayed on the landing page (layouts/index.html).
+# Add, remove, or reorder entries here without editing HTML templates.
+# Each item supports:
+#   title       - Card heading (required)
+#   description - Concise summary (required)
+#   url         - Primary link (required; absolute URL or site-relative path)
+#   kind        - Short label shown next to the title (optional, e.g. "Project", "Research")
+#   tags        - Small pill labels (optional)
+#   links       - Extra links rendered in the card footer (optional: list of { label, url })
+
+items:
+  - title: "akshar"
+    kind: "Project"
+    description: "Open-source project by Prasanna Gautam — source, docs, and updates on GitHub."
+    url: "https://github.com/prasincs/akshar"
+    tags:
+      - Open Source
+    links:
+      - label: "GitHub"
+        url: "https://github.com/prasincs/akshar"
+
+  - title: "visualsign-parser"
+    kind: "Project"
+    description: "Open-source Rust parser that turns raw blockchain transactions into human-readable signing previews, verifiable inside AWS Nitro Enclaves."
+    url: "https://github.com/anchorageoss/visualsign-parser"
+    tags:
+      - Rust
+      - Security
+      - TEEs
+    links:
+      - label: "GitHub"
+        url: "https://github.com/anchorageoss/visualsign-parser"
+      - label: "visualsign.dev"
+        url: "https://visualsign.dev"
+
+  - title: "Open Kernel Challenge"
+    kind: "Research"
+    description: "Optimizing an 816B NVFP4 model on H200 GPUs — single-layer kernels and 8×H200 SGLang serving (2.315× stock) — directed through a team of AI agents."
+    url: "/2026/11/24/then-they-gave-me-eight-gpus-and-one-try-a-day/"
+    tags:
+      - GPU
+      - SGLang
+      - Agents
+    links:
+      - label: "Kernel track"
+        url: "/2026/11/20/i-entered-a-gpu-kernel-contest-and-didnt-write-a-kernel/"
+      - label: "Serving track"
+        url: "/2026/11/24/then-they-gave-me-eight-gpus-and-one-try-a-day/"
+
+  - title: "Private AI Workstation"
+    kind: "Research"
+    description: "Local LLMs on a 128 GB M5 Max Mac Studio inside host-only Apple containers, with Secure Enclave commit signing and tailnet-only access."
+    url: "/2026/11/24/a-private-ai-workstation-on-a-mac-studio/"
+    tags:
+      - Local LLM
+      - llama.cpp
+      - macOS
+    links:
+      - label: "Read write-up"
+        url: "/2026/11/24/a-private-ai-workstation-on-a-mac-studio/"
+
+  - title: "Verus Formal Verification"
+    kind: "Research"
+    description: "A practical guide to using Verus specifications in Rust to prove that Option::unwrap() and Result::unwrap() cannot panic before code ships."
+    url: "/2025/12/24/dont-unwrap-in-production-a-formal-verification-guide/"
+    tags:
+      - Rust
+      - Verus
+      - Verification
+    links:
+      - label: "Read guide"
+        url: "/2025/12/24/dont-unwrap-in-production-a-formal-verification-guide/"
