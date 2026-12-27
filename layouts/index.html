@@ -22,7 +22,7 @@
     <div class="project-list">
       {{- range site.Data.projects.items }}
       {{- $isExternal := or (hasPrefix .url "http://") (hasPrefix .url "https://") }}
-      <article class="project-card">
+      <article class="project-card{{ with .theme }} project-card--{{ . }}{{ end }}">
         <div class="project-card-top">
           <h3 class="project-card-title">
             <a href="{{ .url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a>

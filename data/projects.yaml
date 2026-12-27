@@ -5,12 +5,14 @@
 #   description - Concise summary (required)
 #   url         - Primary link (required; absolute URL or site-relative path)
 #   kind        - Short label shown next to the title (optional, e.g. "Project", "Research")
+#   theme       - Card accent theme (optional: indigo, emerald, amber, sky, violet)
 #   tags        - Small pill labels (optional)
 #   links       - Extra links rendered in the card footer (optional: list of { label, url })
 
 items:
   - title: "akshar"
     kind: "Project"
+    theme: "indigo"
     description: "Open-source project by Prasanna Gautam — source, docs, and updates on GitHub."
     url: "https://github.com/prasincs/akshar"
     tags:
@@ -21,6 +23,7 @@ items:
 
   - title: "visualsign-parser"
     kind: "Project"
+    theme: "emerald"
     description: "Open-source Rust parser that turns raw blockchain transactions into human-readable signing previews, verifiable inside AWS Nitro Enclaves."
     url: "https://github.com/anchorageoss/visualsign-parser"
     tags:
@@ -35,6 +38,7 @@ items:
 
   - title: "Open Kernel Challenge"
     kind: "Research"
+    theme: "amber"
     description: "Optimizing an 816B NVFP4 model on H200 GPUs — single-layer kernels and 8×H200 SGLang serving (2.315× stock) — directed through a team of AI agents."
     url: "/2026/11/24/then-they-gave-me-eight-gpus-and-one-try-a-day/"
     tags:
@@ -49,6 +53,7 @@ items:
 
   - title: "Private AI Workstation"
     kind: "Research"
+    theme: "sky"
     description: "Local LLMs on a 128 GB M5 Max Mac Studio inside host-only Apple containers, with Secure Enclave commit signing and tailnet-only access."
     url: "/2026/11/24/a-private-ai-workstation-on-a-mac-studio/"
     tags:
@@ -61,6 +66,7 @@ items:
 
   - title: "Verus Formal Verification"
     kind: "Research"
+    theme: "violet"
     description: "A practical guide to using Verus specifications in Rust to prove that Option::unwrap() and Result::unwrap() cannot panic before code ships."
     url: "/2025/12/24/dont-unwrap-in-production-a-formal-verification-guide/"
     tags:
