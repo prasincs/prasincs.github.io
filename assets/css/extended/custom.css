@@ -371,6 +371,20 @@ figure.interactive iframe {
   --card-tag-color: #5b21b6;
 }
 
+.project-card--rose {
+  --card-accent: #e11d48;
+  --card-tint: rgba(225, 29, 72, 0.06);
+  --card-tag-bg: rgba(225, 29, 72, 0.1);
+  --card-tag-color: #9f1239;
+}
+
+.project-card--teal {
+  --card-accent: #0d9488;
+  --card-tint: rgba(13, 148, 136, 0.06);
+  --card-tag-bg: rgba(13, 148, 136, 0.1);
+  --card-tag-color: #115e59;
+}
+
 /* Dark mode tuning */
 [data-theme="dark"] .project-card--indigo {
   --card-accent: #818cf8;
@@ -405,6 +419,20 @@ figure.interactive iframe {
   --card-tint: rgba(167, 139, 250, 0.11);
   --card-tag-bg: rgba(167, 139, 250, 0.16);
   --card-tag-color: #ddd6fe;
+}
+
+[data-theme="dark"] .project-card--rose {
+  --card-accent: #fb7185;
+  --card-tint: rgba(251, 113, 133, 0.11);
+  --card-tag-bg: rgba(251, 113, 133, 0.16);
+  --card-tag-color: #fecdd3;
+}
+
+[data-theme="dark"] .project-card--teal {
+  --card-accent: #2dd4bf;
+  --card-tint: rgba(45, 212, 191, 0.1);
+  --card-tag-bg: rgba(45, 212, 191, 0.15);
+  --card-tag-color: #99f6e4;
 }
 
 .project-card-top {

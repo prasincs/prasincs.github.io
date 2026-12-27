@@ -5,7 +5,7 @@
 #   description - Concise summary (required)
 #   url         - Primary link (required; absolute URL or site-relative path)
 #   kind        - Short label shown next to the title (optional, e.g. "Project", "Research")
-#   theme       - Card accent theme (optional: indigo, emerald, amber, sky, violet)
+#   theme       - Card accent theme (optional: indigo, emerald, amber, sky, violet, rose, teal)
 #   tags        - Small pill labels (optional)
 #   links       - Extra links rendered in the card footer (optional: list of { label, url })
 
@@ -13,13 +13,17 @@ items:
   - title: "akshar"
     kind: "Project"
     theme: "indigo"
-    description: "Open-source project by Prasanna Gautam — source, docs, and updates on GitHub."
+    description: "Pure-Rust Nepali legacy-TTF (Preeti, Kantipur, Himali, Sagarmatha, Kanchan) PDF-to-Unicode workbench in local WebAssembly and a standalone CLI."
     url: "https://github.com/prasincs/akshar"
     tags:
-      - Open Source
+      - Rust
+      - WASM
+      - Nepali
     links:
       - label: "GitHub"
         url: "https://github.com/prasincs/akshar"
+      - label: "Tokenizer bench"
+        url: "https://github.com/prasincs/nepali-tokenizer-bench"
 
   - title: "visualsign-parser"
     kind: "Project"
@@ -35,6 +39,36 @@ items:
         url: "https://github.com/anchorageoss/visualsign-parser"
       - label: "visualsign.dev"
         url: "https://visualsign.dev"
+
+  - title: "formal-math"
+    kind: "Research"
+    theme: "rose"
+    description: "Lean 4 proofs organized one project per folder, alongside public formalized proof efforts like pequalnp-proofs."
+    url: "https://github.com/prasincs/formal-math"
+    tags:
+      - Lean 4
+      - Proofs
+      - Math
+    links:
+      - label: "formal-math"
+        url: "https://github.com/prasincs/formal-math"
+      - label: "pequalnp-proofs"
+        url: "https://github.com/prasincs/pequalnp-proofs"
+
+  - title: "Formal Verification Experiments"
+    kind: "Research"
+    theme: "violet"
+    description: "Hands-on formal verification experiments in Rust and Verus — including proving that Option::unwrap() and Result::unwrap() cannot panic before code ships."
+    url: "https://github.com/prasincs/formal-verification-experiments"
+    tags:
+      - Rust
+      - Verus
+      - Verification
+    links:
+      - label: "GitHub"
+        url: "https://github.com/prasincs/formal-verification-experiments"
+      - label: "Read guide"
+        url: "/2025/12/24/dont-unwrap-in-production-a-formal-verification-guide/"
 
   - title: "Open Kernel Challenge"
     kind: "Research"
@@ -63,16 +97,3 @@ items:
     links:
       - label: "Read write-up"
         url: "/2026/11/24/a-private-ai-workstation-on-a-mac-studio/"
-
-  - title: "Verus Formal Verification"
-    kind: "Research"
-    theme: "violet"
-    description: "A practical guide to using Verus specifications in Rust to prove that Option::unwrap() and Result::unwrap() cannot panic before code ships."
-    url: "/2025/12/24/dont-unwrap-in-production-a-formal-verification-guide/"
-    tags:
-      - Rust
-      - Verus
-      - Verification
-    links:
-      - label: "Read guide"
-        url: "/2025/12/24/dont-unwrap-in-production-a-formal-verification-guide/"
