@@ -1,0 +1,549 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 697" width="760" height="697" role="img"><title>Influence graph leading to QME</title><rect width="760" height="697" fill="#fff"/><text x="16" y="26" font-size="16" fill="#191919" font-weight="600" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif">Where QME’s ideas come from</text><text x="16" y="45" font-size="12" fill="#666666" font-weight="400" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif">Arrows run from an influence to what it shaped. Rows are decades of first release or publication.</text><rect x="16" y="57" width="14" height="11" fill="#e3effc" stroke="#257de0"/><text x="36" y="67" font-size="12" fill="#666666" font-weight="400" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif">language</text><rect x="106" y="57" width="14" height="11" rx="4" fill="#fff" stroke="#f47230"/><text x="126" y="67" font-size="12" fill="#666666" font-weight="400" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif">idea</text><path d="M170 63h16" stroke="#257de0" stroke-width="2"/><text x="192" y="67" font-size="12" fill="#666666" font-weight="400" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif">borrowed directly by QME</text><g transform="translate(34.8 78) scale(1.0000)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 609)">
+
+<polygon fill="#ffffff" stroke="transparent" points="-4,4 -4,-609 686.5,-609 686.5,4 -4,4"/>
+
+<g id="node1" class="node">
+
+<text text-anchor="middle" x="30.5" y="-590.9" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">1940s</text>
+</g>
+
+<g id="node3" class="node">
+
+<text text-anchor="middle" x="30.5" y="-535.9" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">1960s–70s</text>
+</g>
+
+
+<g id="node2" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M232.17,-605C232.17,-605 122.83,-605 122.83,-605 119.17,-605 115.5,-601.33 115.5,-597.67 115.5,-597.67 115.5,-590.33 115.5,-590.33 115.5,-586.67 119.17,-583 122.83,-583 122.83,-583 232.17,-583 232.17,-583 235.83,-583 239.5,-586.67 239.5,-590.33 239.5,-590.33 239.5,-597.67 239.5,-597.67 239.5,-601.33 235.83,-605 232.17,-605"/>
+<text text-anchor="middle" x="177.5" y="-590.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Typed λ&#45;calculus</text>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M152.5,-557C152.5,-557 88.5,-557 88.5,-557 82.5,-557 76.5,-551 76.5,-545 76.5,-545 76.5,-533 76.5,-533 76.5,-527 82.5,-521 88.5,-521 88.5,-521 152.5,-521 152.5,-521 158.5,-521 164.5,-527 164.5,-533 164.5,-533 164.5,-545 164.5,-545 164.5,-551 158.5,-557 152.5,-557"/>
+<text text-anchor="middle" x="120.5" y="-542.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Martin&#45;Löf</text>
+<text text-anchor="middle" x="120.5" y="-528.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">type theory</text>
+</g>
+
+<g id="edge11" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M166.51,-582.78C159.84,-576.58 151.07,-568.43 142.99,-560.91"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="143.94,-559.4 139.09,-557.28 141.56,-561.97 143.94,-559.4"/>
+</g>
+
+<g id="node7" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="252.5,-550 216.5,-550 216.5,-528 252.5,-528 252.5,-550"/>
+<text text-anchor="middle" x="234.5" y="-535.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">ML</text>
+</g>
+
+<g id="edge12" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M188.49,-582.78C197.4,-574.5 210.04,-562.74 219.82,-553.65"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="221.07,-554.87 223.54,-550.19 218.69,-552.31 221.07,-554.87"/>
+</g>
+
+<g id="node8" class="node">
+
+<text text-anchor="middle" x="30.5" y="-473.9" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">1980s</text>
+</g>
+
+
+<g id="node4" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M669.67,-550C669.67,-550 597.33,-550 597.33,-550 593.67,-550 590,-546.33 590,-542.67 590,-542.67 590,-535.33 590,-535.33 590,-531.67 593.67,-528 597.33,-528 597.33,-528 669.67,-528 669.67,-528 673.33,-528 677,-531.67 677,-535.33 677,-535.33 677,-542.67 677,-542.67 677,-546.33 673.33,-550 669.67,-550"/>
+<text text-anchor="middle" x="633.5" y="-535.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Hoare logic</text>
+</g>
+
+<g id="node23" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="618,-302 565,-302 565,-280 618,-280 618,-302"/>
+<text text-anchor="middle" x="591.5" y="-287.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Dafny</text>
+</g>
+
+<g id="edge23" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M635.13,-527.87C639.57,-497.49 649.98,-404.94 624.5,-335 620.59,-324.26 612.95,-314.03 606.01,-306.24"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="606.94,-304.66 602.26,-302.18 604.37,-307.04 606.94,-304.66"/>
+</g>
+
+<g id="node5" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="545.5,-550 519.5,-550 519.5,-528 545.5,-528 545.5,-550"/>
+<text text-anchor="middle" x="532.5" y="-535.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">C</text>
+</g>
+
+<g id="node21" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="419.5,-302 353.5,-302 353.5,-280 419.5,-280 419.5,-302"/>
+<text text-anchor="middle" x="386.5" y="-287.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Cyclone</text>
+</g>
+
+<g id="edge21" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M523.81,-527.68C502.85,-502.38 448.78,-434.69 415.5,-371 404.44,-349.83 395.68,-323.47 390.79,-307.19"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="392.37,-306.38 389.28,-302.08 389.02,-307.37 392.37,-306.38"/>
+</g>
+
+<g id="node31" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="682.5,-192 646.5,-192 646.5,-170 682.5,-170 682.5,-192"/>
+<text text-anchor="middle" x="664.5" y="-177.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Zig</text>
+</g>
+
+<g id="edge22" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M545.86,-530.07C557.61,-522.46 574.37,-509.93 584.5,-495 651.49,-396.22 662.39,-245.39 664.16,-197.29"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="665.91,-197.25 664.32,-192.2 662.41,-197.14 665.91,-197.25"/>
+</g>
+
+<g id="node11" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="163.5,-488 77.5,-488 77.5,-466 163.5,-466 163.5,-488"/>
+<text text-anchor="middle" x="120.5" y="-473.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Coq / Rocq</text>
+</g>
+
+<g id="edge13" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M120.5,-520.97C120.5,-512.41 120.5,-502.11 120.5,-493.74"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="122.25,-493.3 120.5,-488.3 118.75,-493.3 122.25,-493.3"/>
+</g>
+
+<g id="node30" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M256.5,-199C256.5,-199 190.5,-199 190.5,-199 184.5,-199 178.5,-193 178.5,-187 178.5,-187 178.5,-175 178.5,-175 178.5,-169 184.5,-163 190.5,-163 190.5,-163 256.5,-163 256.5,-163 262.5,-163 268.5,-169 268.5,-175 268.5,-175 268.5,-187 268.5,-187 268.5,-193 262.5,-199 256.5,-199"/>
+<text text-anchor="middle" x="223.5" y="-184.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Quantitative</text>
+<text text-anchor="middle" x="223.5" y="-170.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">type theory</text>
+</g>
+
+<g id="edge14" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M94.72,-520.84C86.25,-513.85 77.69,-505.04 72.5,-495 56.28,-463.6 63.5,-451.34 63.5,-416 63.5,-416 63.5,-416 63.5,-352 63.5,-285.53 93.92,-270.37 142.5,-225 152.36,-215.79 164.57,-207.97 176.49,-201.62"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="177.59,-203.02 181.22,-199.17 175.98,-199.92 177.59,-203.02"/>
+</g>
+
+<g id="node13" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M412.5,-433C412.5,-433 362.5,-433 362.5,-433 356.5,-433 350.5,-427 350.5,-421 350.5,-421 350.5,-409 350.5,-409 350.5,-403 356.5,-397 362.5,-397 362.5,-397 412.5,-397 412.5,-397 418.5,-397 424.5,-403 424.5,-409 424.5,-409 424.5,-421 424.5,-421 424.5,-427 418.5,-433 412.5,-433"/>
+<text text-anchor="middle" x="387.5" y="-418.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Region</text>
+<text text-anchor="middle" x="387.5" y="-404.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">inference</text>
+</g>
+
+<g id="edge18" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M252.69,-534.77C276.08,-529.8 316.87,-518.32 343.5,-495 361.1,-479.59 373.12,-455.36 380.09,-437.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="381.76,-438.32 381.92,-433.03 378.49,-437.07 381.76,-438.32"/>
+</g>
+
+<g id="node14" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M189.5,-433C189.5,-433 127.5,-433 127.5,-433 121.5,-433 115.5,-427 115.5,-421 115.5,-421 115.5,-409 115.5,-409 115.5,-403 121.5,-397 127.5,-397 127.5,-397 189.5,-397 189.5,-397 195.5,-397 201.5,-403 201.5,-409 201.5,-409 201.5,-421 201.5,-421 201.5,-427 195.5,-433 189.5,-433"/>
+<text text-anchor="middle" x="158.5" y="-418.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Refinement</text>
+<text text-anchor="middle" x="158.5" y="-404.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">types</text>
+</g>
+
+<g id="edge17" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M228.02,-527.6C215.67,-507.77 188.52,-464.19 172.04,-437.74"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="173.42,-436.64 169.29,-433.33 170.45,-438.5 173.42,-436.64"/>
+</g>
+
+<g id="node17" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="287.5,-364 229.5,-364 229.5,-342 287.5,-342 287.5,-364"/>
+<text text-anchor="middle" x="258.5" y="-349.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">OCaml</text>
+</g>
+
+<g id="edge16" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M234.21,-527.96C233.75,-504.69 233.72,-445.32 243.5,-397 245.45,-387.37 249.04,-376.97 252.22,-368.8"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="253.89,-369.33 254.12,-364.03 250.64,-368.02 253.89,-369.33"/>
+</g>
+
+<g id="node18" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="481,-364 420,-364 420,-342 481,-342 481,-364"/>
+<text text-anchor="middle" x="450.5" y="-349.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Haskell</text>
+</g>
+
+<g id="edge15" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M252.64,-534.55C278.6,-529.05 327.21,-516.65 363.5,-495 398.06,-474.38 408.87,-467.56 429.5,-433 441.46,-412.97 446.72,-386.08 448.95,-369.41"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="450.72,-369.34 449.6,-364.17 447.25,-368.92 450.72,-369.34"/>
+</g>
+
+<g id="node25" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="475.5,-247 431.5,-247 431.5,-225 475.5,-225 475.5,-247"/>
+<text text-anchor="middle" x="453.5" y="-232.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Rust</text>
+</g>
+
+<g id="edge19" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M252.7,-536.78C283.91,-533.91 348.62,-524.6 393.5,-495 422.82,-475.66 421.59,-461.22 442.5,-433 462.46,-406.05 475.49,-403 485.5,-371 490.28,-355.73 488.01,-350.8 485.5,-335 480.67,-304.63 467.9,-270.87 460.03,-251.96"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="461.51,-250.96 457.95,-247.04 458.29,-252.32 461.51,-250.96"/>
+</g>
+
+<g id="node27" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="178,-247 147,-247 147,-225 178,-225 178,-247"/>
+<text text-anchor="middle" x="162.5" y="-232.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">F*</text>
+</g>
+
+<g id="edge20" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M231.86,-527.96C226.64,-507.21 215.5,-458.01 215.5,-416 215.5,-416 215.5,-416 215.5,-352 215.5,-312.59 189.52,-271.99 173.93,-251.19"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="175.21,-249.97 170.78,-247.05 172.42,-252.09 175.21,-249.97"/>
+</g>
+
+<g id="node12" class="node">
+
+<text text-anchor="middle" x="30.5" y="-411.9" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">1990s</text>
+</g>
+
+
+<g id="node9" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M331.17,-488C331.17,-488 257.83,-488 257.83,-488 254.17,-488 250.5,-484.33 250.5,-480.67 250.5,-480.67 250.5,-473.33 250.5,-473.33 250.5,-469.67 254.17,-466 257.83,-466 257.83,-466 331.17,-466 331.17,-466 334.83,-466 338.5,-469.67 338.5,-473.33 338.5,-473.33 338.5,-480.67 338.5,-480.67 338.5,-484.33 334.83,-488 331.17,-488"/>
+<text text-anchor="middle" x="294.5" y="-473.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Linear logic</text>
+</g>
+
+<g id="node15" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M333.67,-426C333.67,-426 255.33,-426 255.33,-426 251.67,-426 248,-422.33 248,-418.67 248,-418.67 248,-411.33 248,-411.33 248,-407.67 251.67,-404 255.33,-404 255.33,-404 333.67,-404 333.67,-404 337.33,-404 341,-407.67 341,-411.33 341,-411.33 341,-418.67 341,-418.67 341,-422.33 337.33,-426 333.67,-426"/>
+<text text-anchor="middle" x="294.5" y="-411.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Linear types</text>
+</g>
+
+<g id="edge24" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M294.5,-465.82C294.5,-456.28 294.5,-441.9 294.5,-431.04"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="296.25,-431.03 294.5,-426.03 292.75,-431.03 296.25,-431.03"/>
+</g>
+
+<g id="node10" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M567.5,-495C567.5,-495 521.5,-495 521.5,-495 515.5,-495 509.5,-489 509.5,-483 509.5,-483 509.5,-471 509.5,-471 509.5,-465 515.5,-459 521.5,-459 521.5,-459 567.5,-459 567.5,-459 573.5,-459 579.5,-465 579.5,-471 579.5,-471 579.5,-483 579.5,-483 579.5,-489 573.5,-495 567.5,-495"/>
+<text text-anchor="middle" x="544.5" y="-480.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Monadic</text>
+<text text-anchor="middle" x="544.5" y="-466.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">effects</text>
+</g>
+
+<g id="edge25" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M531.23,-458.78C512.54,-434.52 478.8,-390.73 461.45,-368.21"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="462.65,-366.9 458.21,-364.01 459.88,-369.04 462.65,-366.9"/>
+</g>
+
+<g id="node19" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M607.5,-371C607.5,-371 545.5,-371 545.5,-371 539.5,-371 533.5,-365 533.5,-359 533.5,-359 533.5,-347 533.5,-347 533.5,-341 539.5,-335 545.5,-335 545.5,-335 607.5,-335 607.5,-335 613.5,-335 619.5,-341 619.5,-347 619.5,-347 619.5,-359 619.5,-359 619.5,-365 613.5,-371 607.5,-371"/>
+<text text-anchor="middle" x="576.5" y="-356.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Call&#45;by&#45;</text>
+<text text-anchor="middle" x="576.5" y="-342.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">push&#45;value</text>
+</g>
+
+<g id="edge26" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M549.02,-458.78C554.71,-437.07 564.51,-399.73 570.73,-375.98"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="572.43,-376.41 572.01,-371.13 569.04,-375.53 572.43,-376.41"/>
+</g>
+
+<g id="node22" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M543.5,-309C543.5,-309 497.5,-309 497.5,-309 491.5,-309 485.5,-303 485.5,-297 485.5,-297 485.5,-285 485.5,-285 485.5,-279 491.5,-273 497.5,-273 497.5,-273 543.5,-273 543.5,-273 549.5,-273 555.5,-279 555.5,-285 555.5,-285 555.5,-297 555.5,-297 555.5,-303 549.5,-309 543.5,-309"/>
+<text text-anchor="middle" x="520.5" y="-294.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Effect</text>
+<text text-anchor="middle" x="520.5" y="-280.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">handlers</text>
+</g>
+
+<g id="edge27" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M541.91,-458.92C538.79,-438.16 533.49,-402.05 529.5,-371 527.05,-351.93 524.6,-330.23 522.88,-314.41"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="524.6,-314.06 522.33,-309.28 521.12,-314.44 524.6,-314.06"/>
+</g>
+
+<g id="node26" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="105,-247 58,-247 58,-225 105,-225 105,-247"/>
+<text text-anchor="middle" x="81.5" y="-232.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Lean</text>
+</g>
+
+<g id="edge38" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M112.34,-465.73C106.24,-457.43 98.33,-445.15 94.5,-433 74.17,-368.43 77.55,-286.14 80.1,-252.44"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="81.87,-252.22 80.53,-247.09 78.38,-251.94 81.87,-252.22"/>
+</g>
+
+<g id="edge39" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M117.58,-465.74C113.68,-450.63 107.68,-421.55 111.5,-397 120.06,-341.95 144.26,-279.92 155.98,-252.02"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="157.68,-252.5 158.02,-247.21 154.45,-251.13 157.68,-252.5"/>
+</g>
+
+<g id="node16" class="node">
+
+</g>
+
+
+<g id="edge34" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M387.36,-396.78C387.16,-372.82 386.81,-329.82 386.62,-307.07"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="388.37,-306.99 386.58,-302.01 384.87,-307.02 388.37,-306.99"/>
+</g>
+
+<g id="node33" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="372,-137 307,-137 307,-115 372,-115 372,-137"/>
+<text text-anchor="middle" x="339.5" y="-122.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">OxCaml</text>
+</g>
+
+<g id="edge35" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M375.88,-396.66C361.67,-373.73 339.5,-331.6 339.5,-292 339.5,-292 339.5,-292 339.5,-235 339.5,-201.95 339.5,-163.22 339.5,-142.29"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="341.25,-142.12 339.5,-137.12 337.75,-142.13 341.25,-142.12"/>
+</g>
+
+<g id="edge33" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M158.89,-396.71C159.67,-362.17 161.41,-285.16 162.15,-252.32"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="163.91,-252.12 162.27,-247.08 160.41,-252.04 163.91,-252.12"/>
+</g>
+
+<g id="edge29" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M295.51,-403.86C296.74,-388.68 298.03,-359.21 292.5,-335 281.17,-285.38 253.18,-232.25 236.54,-203.5"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="238,-202.53 233.97,-199.1 234.98,-204.3 238,-202.53"/>
+</g>
+
+<g id="edge30" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M298.23,-403.71C305.41,-382.91 320.5,-334.23 320.5,-292 320.5,-292 320.5,-292 320.5,-235 320.5,-201.3 329.58,-162.57 335.19,-141.88"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="336.89,-142.31 336.53,-137.02 333.51,-141.37 336.89,-142.31"/>
+</g>
+
+<g id="node20" class="node">
+
+<text text-anchor="middle" x="30.5" y="-287.9" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">2000s</text>
+</g>
+
+
+<g id="edge37" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M260.21,-341.72C265.33,-312.54 282.16,-227.18 313.5,-163 317.24,-155.35 322.59,-147.59 327.47,-141.25"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="329.02,-142.11 330.75,-137.1 326.28,-139.94 329.02,-142.11"/>
+</g>
+
+<g id="edge32" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M450.77,-341.79C451.29,-321.54 452.48,-276.17 453.1,-252.32"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="454.86,-252.06 453.24,-247.02 451.36,-251.97 454.86,-252.06"/>
+</g>
+
+<g id="node38" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="420.5,-82 364.5,-82 364.5,-60 420.5,-60 420.5,-82"/>
+<text text-anchor="middle" x="392.5" y="-67.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Idris 2</text>
+</g>
+
+<g id="edge31" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M448.22,-341.88C444.01,-323.16 434.81,-281.89 427.5,-247 415.18,-188.19 401.44,-118.06 395.5,-87.5"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="397.16,-86.85 394.49,-82.27 393.72,-87.51 397.16,-86.85"/>
+</g>
+
+<g id="edge28" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M560.6,-334.97C554.27,-328.18 546.92,-320.31 540.25,-313.17"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="541.32,-311.75 536.63,-309.28 538.76,-314.13 541.32,-311.75"/>
+</g>
+
+<g id="node41" class="node">
+
+<polygon fill="#257de0" stroke="#257de0" points="481,-27 426,-27 426,0 481,0 481,-27"/>
+<text text-anchor="middle" x="453.5" y="-9.4" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="17.00" fill="#ffffff">QME</text>
+</g>
+
+<g id="edge59" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M600.84,-334.78C609.02,-327.73 617.37,-318.9 622.5,-309 637.38,-280.32 632.5,-269.31 632.5,-237 632.5,-237 632.5,-237 632.5,-125 632.5,-57.03 537.9,-29.49 486.24,-19.51"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="486.31,-17.75 481.08,-18.55 485.67,-21.19 486.31,-17.75"/>
+</g>
+
+<g id="node24" class="node">
+
+<text text-anchor="middle" x="30.5" y="-232.9" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">2010s</text>
+</g>
+
+
+<g id="edge36" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M399.42,-279.78C409.98,-271.42 425.01,-259.54 436.55,-250.41"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="437.79,-251.66 440.62,-247.19 435.61,-248.92 437.79,-251.66"/>
+</g>
+
+<g id="node29" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="534,-192 487,-192 487,-170 534,-170 534,-192"/>
+<text text-anchor="middle" x="510.5" y="-177.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Koka</text>
+</g>
+
+<g id="edge40" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M518.89,-272.65C516.97,-251.83 513.76,-217.25 511.92,-197.36"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="513.64,-196.98 511.44,-192.16 510.16,-197.3 513.64,-196.98"/>
+</g>
+
+<g id="node35" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="556,-137 503,-137 503,-115 556,-115 556,-137"/>
+<text text-anchor="middle" x="529.5" y="-122.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Effekt</text>
+</g>
+
+<g id="edge41" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M525.84,-272.77C532.75,-248.37 543.34,-202.34 538.5,-163 537.65,-156.11 535.92,-148.63 534.2,-142.29"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="535.83,-141.61 532.78,-137.27 532.46,-142.56 535.83,-141.61"/>
+</g>
+
+<g id="node34" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="617.5,-137 565.5,-137 565.5,-115 617.5,-115 617.5,-137"/>
+<text text-anchor="middle" x="591.5" y="-122.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Verus</text>
+</g>
+
+<g id="edge42" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M591.5,-279.8C591.5,-252.13 591.5,-175.49 591.5,-142.47"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="593.25,-142.19 591.5,-137.19 589.75,-142.19 593.25,-142.19"/>
+</g>
+
+<g id="node28" class="node">
+
+</g>
+
+
+<g id="edge44" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M442.57,-224.64C421.92,-205.08 377.17,-162.69 354.02,-140.76"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="355.06,-139.33 350.23,-137.17 352.66,-141.88 355.06,-139.33"/>
+</g>
+
+<g id="edge43" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M475.81,-229.15C494.04,-223.57 519.76,-213.8 538.5,-199 558.59,-183.13 574.79,-157.82 583.78,-141.83"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="585.46,-142.41 586.33,-137.18 582.39,-140.72 585.46,-142.41"/>
+</g>
+
+<g id="node39" class="node">
+
+<polygon fill="#e3effc" stroke="#257de0" stroke-width="1.3" points="515,-82 468,-82 468,-60 515,-60 515,-82"/>
+<text text-anchor="middle" x="491.5" y="-67.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Mojo</text>
+</g>
+
+<g id="edge45" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M455.88,-224.8C462.33,-197.13 480.2,-120.49 487.89,-87.47"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="489.69,-87.46 489.12,-82.19 486.28,-86.66 489.69,-87.46"/>
+</g>
+
+<g id="edge58" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M453.5,-224.95C453.5,-190.38 453.5,-76.06 453.5,-32.01"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="455.25,-32 453.5,-27 451.75,-32 455.25,-32"/>
+</g>
+
+<g id="node37" class="node">
+
+<path fill="#ffffff" stroke="#f47230" stroke-width="1.3" d="M343.5,-89C343.5,-89 301.5,-89 301.5,-89 295.5,-89 289.5,-83 289.5,-77 289.5,-77 289.5,-65 289.5,-65 289.5,-59 295.5,-53 301.5,-53 301.5,-53 343.5,-53 343.5,-53 349.5,-53 355.5,-59 355.5,-65 355.5,-65 355.5,-77 355.5,-77 355.5,-83 349.5,-89 343.5,-89"/>
+<text text-anchor="middle" x="322.5" y="-74.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">Perceus</text>
+<text text-anchor="middle" x="322.5" y="-60.6" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13.00" fill="#191919">reuse</text>
+</g>
+
+<g id="edge48" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M93.81,-224.78C111.32,-210.41 144.61,-183.67 174.5,-163 212.45,-136.75 257.89,-109.38 288.32,-91.6"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="289.26,-93.08 292.7,-89.05 287.5,-90.05 289.26,-93.08"/>
+</g>
+
+<g id="edge56" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M85.99,-224.78C100.69,-192.74 150.8,-93.92 226.5,-53 289.14,-19.14 374.52,-13.76 420.66,-13.62"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="420.81,-15.37 425.81,-13.63 420.82,-11.87 420.81,-15.37"/>
+</g>
+
+<g id="edge57" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M162.28,-224.6C162.38,-210.02 164.13,-183.03 174.5,-163 206.42,-101.32 224.65,-86.49 285.5,-53 328.6,-29.28 385.64,-20.15 420.93,-16.65"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="421.16,-18.39 425.97,-16.17 420.83,-14.9 421.16,-18.39"/>
+</g>
+
+<g id="node32" class="node">
+
+<text text-anchor="middle" x="30.5" y="-122.9" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">2020s</text>
+</g>
+
+
+<g id="edge47" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M492.81,-169.84C461.81,-152.03 397.13,-114.87 357.01,-91.82"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="357.45,-90.06 352.24,-89.08 355.7,-93.09 357.45,-90.06"/>
+</g>
+
+<g id="edge46" class="edge">
+
+<path fill="none" stroke="#b9b9b9" d="M241.58,-162.73C256.94,-148.68 280.01,-128.94 302.5,-115 326.51,-100.12 335.12,-101.41 360.5,-89 363.39,-87.59 366.41,-86.06 369.38,-84.52"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="370.38,-85.97 373.99,-82.1 368.75,-82.87 370.38,-85.97"/>
+</g>
+
+<g id="edge55" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M665.9,-169.74C668.54,-145.68 671.44,-85.25 639.5,-53 618.46,-31.75 533.85,-21.28 486.32,-16.99"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="486.42,-15.24 481.28,-16.54 486.11,-18.73 486.42,-15.24"/>
+</g>
+
+<g id="node36" class="node">
+
+</g>
+
+
+<g id="edge53" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M372.14,-118.06C389.96,-112.78 411.24,-103.8 425.5,-89 440.49,-73.45 447.61,-49.11 450.89,-32.51"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="452.68,-32.44 451.86,-27.21 449.24,-31.81 452.68,-32.44"/>
+</g>
+
+<g id="edge52" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M585.02,-114.77C575.05,-99.67 554.63,-71.23 531.5,-53 517.86,-42.25 500.73,-33.39 486.01,-26.89"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="486.4,-25.15 481.11,-24.78 485.01,-28.37 486.4,-25.15"/>
+</g>
+
+<g id="edge50" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M530.72,-114.72C531.95,-99.8 532.15,-71.87 519.5,-53 511.41,-40.93 498.16,-32.14 485.64,-26.03"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="486.35,-24.43 481.08,-23.9 484.87,-27.6 486.35,-24.43"/>
+</g>
+
+<g id="node40" class="node">
+
+<text text-anchor="middle" x="30.5" y="-10.4" font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.00" fill="#666666">2026</text>
+</g>
+
+
+<g id="edge51" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M355.64,-55.11C357.28,-54.39 358.91,-53.69 360.5,-53 380.45,-44.41 402.96,-35.08 420.83,-27.76"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="421.78,-29.27 425.74,-25.75 420.45,-26.03 421.78,-29.27"/>
+</g>
+
+<g id="edge49" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M403.69,-59.82C412.55,-51.75 425.12,-40.32 435.41,-30.96"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="436.86,-32.01 439.38,-27.35 434.5,-29.42 436.86,-32.01"/>
+</g>
+
+<g id="edge54" class="edge">
+
+<path fill="none" stroke="#257de0" stroke-width="1.6" d="M484.53,-59.82C479.15,-51.97 471.59,-40.93 465.28,-31.71"/>
+<polygon fill="#257de0" stroke="#257de0" stroke-width="1.6" points="466.57,-30.49 462.3,-27.35 463.68,-32.46 466.57,-30.49"/>
+</g>
+</g>
+</g></svg>

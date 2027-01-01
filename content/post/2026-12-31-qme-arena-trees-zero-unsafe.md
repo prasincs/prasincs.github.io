@@ -129,6 +129,12 @@ error[E-Mode-UniqueViolation]: cannot use `buf` in expression: already consumed 
 
 None of this is a "Rust is bad" pitch. Rust started in 2009, before these ideas were on the shelf. QME is what happens when you feed the newer static proofs into codegen instead of treating them as a safety tax.
 
+Most of those ideas are related. ML leads to OCaml, Haskell and Rust, and all three turn up again further down. Linear logic reaches QME twice, through OxCaml's modes and through Idris 2's quantities. Perceus came out of Koka, but it builds on the reference counting in Lean, which is also what checks QME's proofs.
+
+<p><picture><source media="(max-width: 600px)" srcset="/assets/images/qme/lineage-narrow.svg"><img src="/assets/images/qme/lineage.svg" alt="Influence graph from typed lambda calculus, ML and linear logic through Rust, OCaml, Koka, Lean and others down to QME"></picture></p>
+
+It's a selection, not a full family tree. The [README](https://github.com/prasincs/qme#languages--systems-that-shaped-qme) says what QME took from each language and where it differs.
+
 ## The other three kernels
 
 <p><picture><source media="(max-width: 600px)" srcset="/assets/images/qme/kernels-vs-blood-narrow.svg"><img src="/assets/images/qme/kernels-vs-blood.svg" alt="Run time of QME and Clang relative to Blood on four kernels"></picture></p>
