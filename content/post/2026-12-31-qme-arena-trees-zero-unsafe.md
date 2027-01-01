@@ -3,7 +3,7 @@ title: "Beating Blood on arena trees with zero unsafe"
 date: 2026-12-31T12:00:00-08:00
 draft: false
 TocOpen: true
-description: "A postmortem of QME, my experimental language, against Blood, Clang and Cranelift: two type-system ideas that made code faster, one and a half still open, and the bugs that roasting it found."
+description: "My holiday project: QME, an experimental language, measured against Blood, Clang and Cranelift. Two type-system ideas that made code faster, one and a half still open, and the bugs that roasting it found."
 images:
 - /assets/images/qme/og.png
 categories:
@@ -24,6 +24,8 @@ tags:
 
 In 2020 everyone kept a sourdough starter alive. In 2026 it's boutique systems languages. [This post from @shinzui](https://x.com/shinzui/status/2137270189268107409) kicked off mine: [**QME**](https://github.com/prasincs/qme), for *quantitative, modal, effectful*.
 
+It's my holiday project. I don't get much free time, so when the holidays give me a little, I pick a hard problem I'm curious about. Last time it was an operating system project: [TPM 2.0 measured boot on seL4](https://github.com/prasincs/formal-verification-experiments/pull/11), on a Raspberry Pi 4, in my formal verification experiments. This time it's a language.
+
 On `binary-trees-arena` (`N = 16`), QME runs in **74.95 ms**. The best build of `blood 0.0.26` takes 116.88 ms, and Clang 18.1 at `-O3` takes 79.68 ms. The Rust that QME emits starts with `#![forbid(unsafe_code)]`.
 
 Three qualifiers belong right next to that number:
@@ -32,7 +34,7 @@ Three qualifiers belong right next to that number:
 - **GCC is faster.** In [a separate run on the same CPU model](https://github.com/prasincs/qme/blob/main/docs/case_studies_abstractions.md), GCC 13.3 with `-O3 -march=native` took 51.98 ms against QME's 73.65 ms.
 - **It's the only clear win of four kernels.** Across all four, QME's geometric mean is 0.941× Blood's best time, or 0.997× with overflow checks. Without the arena kernel it's 1.069×, which is behind.
 
-So this is a postmortem: two ideas that produced the arena win, a third that is mostly about latency, and half an idea whose ergonomics I haven't worked out.
+The rest of this post covers what I learned: two ideas that produced the arena win, a third that is mostly about latency, and half an idea whose ergonomics I haven't worked out.
 
 ## What kind of types, and why
 
