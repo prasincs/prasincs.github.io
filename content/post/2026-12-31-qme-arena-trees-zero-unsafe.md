@@ -262,10 +262,10 @@ const run = (name, args) =>
 
 await run("qme_load_example", { id: "33_handler_smt_ex_falso" });
 await run("qme_check", {});
-// {"ok":false,"diagnostics":[{"code":"E-SMT-Refuted","line":20,"col":13, …
+// {"diagnostics":[{"code":"E-SMT-Refuted","col":13,"line":20, … }], … "ok":false, … }
 ```
 
-It found a bug, too. QME registers its tools on `navigator.modelContext`, and this Chrome exposes the API on `document`. Without a one-line alias, no tools get registered natively. The page's own fallback, `window.__qmeWebMcp.callTool(name, args)`, works in any browser.
+In a browser without WebMCP, the page offers the same tools through `window.__qmeWebMcp.callTool(name, args)`.
 
 ## What's still open
 
