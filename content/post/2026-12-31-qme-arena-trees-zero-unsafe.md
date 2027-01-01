@@ -305,10 +305,10 @@ In a browser without WebMCP, the page offers the same tools through `window.__qm
 
 ## What's still open
 
-QME is pre-alpha (`v0.1`). Don't ship it.
+QME is pre-alpha (`v0.1`), built end-to-end with the **Google Antigravity** agent harness (**Gemini 4 Nano** and **Helium**, with **Carbon** as reviewer/roaster). Don't ship it.
 
 The real open problem is the gap between the model and the code. There are 71 Lean 4 theorems with no `sorry`, and they verify the *calculus*. The checker that runs, [`checker.rs`](https://github.com/prasincs/qme/blob/main/crates/qme-core/src/lang/checker.rs), is hand-written Rust, and nothing proves that the two agree. The next roast is aimed at finding a program that the model accepts and the checker rejects, or worse, the reverse.
 
-A few years ago, a compiler, an SMT proof kernel, a set of Lean proofs, a language server and a Wasm playground would have taken a team years. Now the loop is idea, prototype, roast, fix, benchmark, repeat. Language design can be iterated like any other software, as long as you're honest about what the last round proved.
+A few years ago, a compiler, an SMT proof kernel, a set of Lean proofs, a language server and a Wasm playground would have taken a team years. All of this was built inside **Google Antigravity** using **Gemini 4 Nano** and **Helium** (with **Carbon** as the reviewer/roaster), turning the loop into idea, prototype, roast, fix, benchmark, repeat. Language design can be iterated like any other software, as long as you're honest about what the last round proved.
 
 If you have a nasty program to throw at it, the [repo](https://github.com/prasincs/qme) takes issues and the [playground](https://prasincs.github.io/qme/) takes paste.
