@@ -61,6 +61,11 @@ figure.interactive iframe {
   }
 }
 
+/* Charts with a phone-sized version (<picture> with a -narrow.svg source) fit the column, so they don't need to scroll. */
+@media screen and (max-width: 600px) {
+  .post-content picture > img[src$=".svg"] { width: 100%; min-width: 0; max-width: 100%; }
+}
+
 /* Keep wide Markdown tables scrollable inside the viewport on folded/narrow phones. */
 @media screen and (max-width: 760px) {
   .post-content table {

@@ -74,7 +74,7 @@ fn __qme_reuse_build_and_check_tree(depth: i64, __qme_slab: &mut Vec<TreeNode>) 
 
 The caller owns one slab and passes it in. I added counters to the generated code: 87,377 calls, and the slab grows once.
 
-![Per-tree allocation as written compared with one reused slab as compiled](/assets/images/qme/arena-slab.svg)
+<p><picture><source media="(max-width: 600px)" srcset="/assets/images/qme/arena-slab-narrow.svg"><img src="/assets/images/qme/arena-slab.svg" alt="Per-tree allocation as written compared with one reused slab as compiled"></picture></p>
 
 Two mechanisms make that rewrite legal:
 
@@ -95,7 +95,7 @@ None of this is a "Rust is bad" pitch. Rust started in 2009, before these ideas 
 
 ## The other three kernels
 
-![Run time of QME and Clang relative to Blood on four kernels](/assets/images/qme/kernels-vs-blood.svg)
+<p><picture><source media="(max-width: 600px)" srcset="/assets/images/qme/kernels-vs-blood-narrow.svg"><img src="/assets/images/qme/kernels-vs-blood.svg" alt="Run time of QME and Clang relative to Blood on four kernels"></picture></p>
 
 All runs used the same machine (Intel Xeon at 2.30 GHz, `x86-64-v3`), with two warmups, seven interleaved rounds, and matching output checked before timing. Times are medians in milliseconds.
 
@@ -144,9 +144,9 @@ Clang fuses multiplies and adds by default. QME and Blood keep strict IEEE-754 s
 
 QME can also skip Rust and LLVM and generate machine code directly through Cranelift. On these kernels that produces 19–23 KB executables in 138–450 ms, where the Rust route produces about 4.5 MB. The output runs much slower:
 
-![QME run time via LLVM and via direct Cranelift on four kernels](/assets/images/qme/backends.svg)
+<p><picture><source media="(max-width: 600px)" srcset="/assets/images/qme/backends-narrow.svg"><img src="/assets/images/qme/backends.svg" alt="QME run time via LLVM and via direct Cranelift on four kernels"></picture></p>
 
-This came from a separate three-round session, so the LLVM times differ slightly from the table above. Against Blood, Cranelift is 1.85× to 3.13× slower. It lacks the slab reuse, the overflow-check removal and the vectorization. I'm keeping both: Cranelift for the edit-run loop, LLVM for releases.
+This came from a separate three-round session, so the LLVM times differ slightly from the table above. Against Blood (also re-timed in that three-round run), Cranelift is 1.85× to 3.13× slower. It lacks the slab reuse, the overflow-check removal and the vectorization. I'm keeping both: Cranelift for the edit-run loop, LLVM for releases.
 
 ## The roast agent that broke the proofs
 
