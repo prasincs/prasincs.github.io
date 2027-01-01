@@ -34,6 +34,40 @@ Three qualifiers belong right next to that number:
 
 So this is a postmortem: two ideas that produced the arena win, a third that is mostly about latency, and half an idea whose ergonomics I haven't worked out.
 
+## What kind of types, and why
+
+[@shinzui's post](https://x.com/shinzui/status/2137270189268107409) is an argument against the easy version of this project:
+
+> Programming language design isn't an exercise in feature aggregation. […] we should start by asking what guarantees we want to express, what abstractions we want to preserve, and what trade-offs we're willing to make.
+
+It goes on to describe an ideal functional language: unrestricted types by default, linear and affine types only where they earn their keep, polymorphic effects, row polymorphism, and **dependent types**, which are types that can mention values. The case for those is about AI. When generating code is nearly free, the bottleneck moves to saying what the code must do, and a dependent type is a specification that the compiler checks.
+
+QME stops short of that. It has dependent types only in a limited form, and the [type design note](https://github.com/prasincs/qme/blob/main/docs/decisions.md#adr-016-three-tier-type-architecture--refinement-first-exec-pure-ts-comptime-and-prop_0-proof-escape-hatch) gives two reasons. Full ones make you write casts to convince the compiler that `n + m` and `m + n` are the same length. They also make it harder to check an edit in under 250 ms. So QME splits the job into three tiers:
+
+1. **Refinements in ordinary code.** A type can carry a length or a condition, and an SMT solver discharges it. This is the tier you'll see in this post.
+2. **Compile-time evaluation.** Pure, terminating functions can compute types and constants, such as the limb layout for a Curve25519 field element.
+3. **Separate proofs.** Deeper properties are proved in Lean, outside the running code. They aren't [linked to it yet](#whats-still-open).
+
+Here is the first tier at work. The index type depends on the value `n`:
+
+```rust
+// QME
+fn pick(n: Nat, xs: local Array<Int, n>, i: { v: Nat | v < n }) -> Int {
+  return xs[i];
+}
+
+fn bad(n: Nat, xs: local Array<Int, n>) -> Int {
+  return pick(n, xs, n);   // off by one
+}
+```
+
+```text
+error[E-SMT-RefinementFailed]: refinement `{ v: Nat | (v < n) }` violated by `n`
+in call to `pick` arg 3 (counterexample {__qme_ref_v=0, n=0})
+```
+
+That catches a bounds bug. It won't express the richer domain rules @shinzui has in mind. That's the trade: you can say less, but it's checked without a hand-written proof. QME is behind on other parts of that list too. It has linear and affine types and tracks how often a continuation can resume, but functions can't yet be polymorphic over effects or over multiplicities. The [core calculus](https://github.com/prasincs/qme/blob/main/specs/core_qme_calculus.md) has the formal rules. The rest of this post asks a narrower question: when the compiler does know something, can it use it to make the code faster?
+
 ## The two ideas that did the work
 
 Here is the kernel's inner function, lightly trimmed from [the source](https://github.com/prasincs/qme/blob/main/examples/clbg_binary_trees_arena.qme). It allocates an arena, builds a tree in it, and counts the nodes:
@@ -130,7 +164,7 @@ let denom = (ij.wrapping_mul(ij.wrapping_add(1)) >> 1).wrapping_add(i).wrapping_
 let denom = __qme_add(__qme_add(__qme_mul(ij, __qme_add(ij, 1)) >> 1, i), 1);
 ```
 
-That took 68.8 ms off the checked build, which now runs in 432.79 ms. I walked away from *full* dependent types as the main tool, because most systems problems are about aliasing, reuse and effects. This narrow slice, lengths like `Array<Float, n>` plus small refinements, still pays for itself when it unlocks codegen.
+That took 68.8 ms off the checked build, which now runs in 432.79 ms. This is the [first tier](#what-kind-of-types-and-why) paying for itself: a length, a bound, and no proof to write by hand.
 
 ### fannkuch-redux: checked is faster, and I don't know why
 
